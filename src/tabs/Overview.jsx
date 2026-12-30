@@ -1,5 +1,6 @@
 import { ResponsiveContainer, ComposedChart, BarChart, Bar, Line, LineChart, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine, Cell, RadarChart, Radar, PolarGrid, PolarAngleAxis } from 'recharts';
 import data from '../data/lmi.json';
+import official from '../data/official.json';
 import { P, rgba, scoreColor, gridProps, axisProps, mono } from '../theme.js';
 import { Gauge, KpiCard, Panel, Section, ChartTip } from '../components/ui.jsx';
 import { useLiveLfs } from '../hooks/useLiveLfs.js';
@@ -44,6 +45,10 @@ export default function Overview() {
   const lmi = data.t_lmi_composite;
   const u = lmi[lmi.length - 1];
   const first = lmi[0];
+  const mean = (y) => official.national.find((r) => r.year === y).mean;
+  const wy = official.wage_year;
+  const salaryIndex = +((mean(wy) / mean(2021)) * 100).toFixed(1);
+  const salaryGrowth = +((mean(wy) / mean(wy - 1) - 1) * 100).toFixed(1);
   const radar = ['salary', 'employment', 'tightness', 'sentiment'].map((k) => ({ dim: k[0].toUpperCase() + k.slice(1), 2020: first[`${k}_component`], 2024: u[`${k}_component`] }));
   return (
     <>
@@ -56,8 +61,8 @@ export default function Overview() {
         </Panel>
         <div style={{ flex: 1, minWidth: 280 }}>
           <div className="row">
-            <KpiCard label="Salary Index" value={u.salary_index} sub="Base 2021=100" color={P.amber} trend={4.7} />
-            <KpiCard label="Unemployment" value={u.unemployment_rate} unit="%" sub="National average" color={P.coral} />
+            <KpiCard label="Salary Index" value={salaryIndex} sub={`${wy} · 2021=100`} color={P.amber} trend={salaryGrowth} />
+            <KpiCard label="Unemployment" value={u.unemployment_rate} unit="%" sub={`${u.year} snapshot`} color={P.coral} />
             <KpiCard label="Tightness Ratio" value={u.tightness_ratio} sub={u.market_condition} color={P.indigo} />
           </div>
           <div className="row">
@@ -105,14 +110,14 @@ export default function Overview() {
           ))}
         </Panel>
         <Panel style={{ marginBottom: 0 }}>
-          <Section title="Sector Wages 2024" sub="(RM/month)" color={P.amber} />
+          <Section title={`Median wage by industry ${official.wage_year}`} sub="(top 10, RM/month)" color={P.amber} />
           <ResponsiveContainer width="100%" height={185}>
-            <BarChart data={data.sector_wages_2024} layout="vertical" margin={{ left: 0, right: 16 }}>
+            <BarChart data={official.industry.slice(0, 10)} layout="vertical" margin={{ left: 0, right: 16 }}>
               <XAxis type="number" {...axisProps} tickFormatter={(v) => `RM${(v / 1e3).toFixed(1)}k`} />
-              <YAxis type="category" dataKey="sector" stroke={P.muted} tick={{ fill: P.muted, fontSize: 9 }} width={105} />
+              <YAxis type="category" dataKey="name" stroke={P.muted} tick={{ fill: P.muted, fontSize: 9 }} width={130} />
               <Tooltip content={<ChartTip prefix="RM" />} />
-              <Bar dataKey="wage" name="Mean Wage" radius={[0, 4, 4, 0]} maxBarSize={15}>
-                {data.sector_wages_2024.map((_, i) => <Cell key={i} fill={i < 3 ? P.teal : i < 6 ? P.amber : P.coral} fillOpacity={0.8} />)}
+              <Bar dataKey="median" name="Median Wage" radius={[0, 4, 4, 0]} maxBarSize={15}>
+                {official.industry.slice(0, 10).map((_, i) => <Cell key={i} fill={i < 3 ? P.teal : i < 6 ? P.amber : P.coral} fillOpacity={0.8} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>

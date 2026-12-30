@@ -1,16 +1,34 @@
 import { useState } from 'react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell } from 'recharts';
 import data from '../data/lmi.json';
+import official from '../data/official.json';
 import { P, rgba, gridProps, gapColor, mono } from '../theme.js';
 import { Panel, Section, ChartTip } from '../components/ui.jsx';
 
+// DOSM industry (MSIC section) used as the "actual" median for each occupation.
+const SECTION = {
+  'Software Engineer': 'J', 'Data Analyst / Scientist': 'J', 'Financial Analyst': 'K',
+  'Civil / Structural Engineer': 'F', 'Nurse / Medical Officer': 'Q', 'Sales Executive': 'G',
+  'Machine Operator': 'C', 'General Worker': 'C',
+};
+
+const rows = data.t_wage_gap_2024.map((r) => {
+  const actual = official.industry.find((i) => i.code === SECTION[r.occupation])?.median ?? official.services_median;
+  const gap = r.advertised_median_myr - actual;
+  const pct = +((gap / actual) * 100).toFixed(1);
+  return {
+    ...r, actual_median_myr: actual, gap_adv_minus_actual: gap, gap_pct: pct,
+    gap_signal: pct > 15 ? 'Overpriced ads' : pct < -10 ? 'Underpriced ads' : 'Aligned',
+  };
+});
+
 export default function Gap() {
   const [hover, setHover] = useState(null);
-  const byGap = [...data.t_wage_gap_2024].sort((a, b) => b.gap_pct - a.gap_pct);
-  const byAbs = [...data.t_wage_gap_2024].sort((a, b) => Math.abs(b.gap_pct) - Math.abs(a.gap_pct));
+  const byGap = [...rows].sort((a, b) => b.gap_pct - a.gap_pct);
+  const byAbs = [...rows].sort((a, b) => Math.abs(b.gap_pct) - Math.abs(a.gap_pct));
   const maxPos = byGap[0], maxNeg = byGap[byGap.length - 1];
-  const aligned = [...data.t_wage_gap_2024].sort((a, b) => Math.abs(a.gap_pct) - Math.abs(b.gap_pct))[0];
-  const hottest = [...data.t_wage_gap_2024].sort((a, b) => b.job_postings - a.job_postings)[0];
+  const aligned = [...rows].sort((a, b) => Math.abs(a.gap_pct) - Math.abs(b.gap_pct))[0];
+  const hottest = [...rows].sort((a, b) => b.job_postings - a.job_postings)[0];
   const insights = [
     { label: 'Biggest gap (+)', val: maxPos.occupation, detail: `+${maxPos.gap_pct}% overpriced`, color: P.amber },
     { label: 'Biggest gap (−)', val: maxNeg.occupation, detail: `${maxNeg.gap_pct}% underpriced`, color: P.coral },
@@ -21,9 +39,9 @@ export default function Gap() {
   return (
     <>
       <Panel>
-        <Section title="Advertised vs Actual Wage Gap — 2024" badge="Simulated advertised data" color={P.amber} />
+        <Section title="Advertised vs Actual Wage Gap" badge="Simulated advertised data" color={P.amber} />
         <div style={{ color: P.muted, fontSize: 11, marginBottom: 14, lineHeight: 1.8 }}>
-          Compares advertised median salary against DOSM actual sector wages.
+          Compares advertised median salary (2024, simulated) against the DOSM {official.wage_year} median of the matching industry.
           <strong style={{ color: P.amber }}> Overpriced</strong> = advertised &gt;15% above actual.
           <strong style={{ color: P.coral }}> Underpriced</strong> = advertised &gt;10% below actual.
         </div>
@@ -55,7 +73,7 @@ export default function Gap() {
                     <td style={{ padding: '9px 8px', fontFamily: mono, color: P.teal }}>RM{r.advertised_median_myr.toLocaleString()}</td>
                     <td style={{ padding: '9px 8px', fontFamily: mono, color: P.muted }}>RM{r.actual_median_myr.toLocaleString()}</td>
                     <td style={{ padding: '9px 8px', fontFamily: mono, color: r.gap_adv_minus_actual > 0 ? P.amber : P.coral, fontWeight: 600 }}>{r.gap_adv_minus_actual > 0 ? '+' : ''}RM{r.gap_adv_minus_actual.toLocaleString()}</td>
-                    <td style={{ padding: '9px 8px', fontFamily: mono, color: r.gap_pct > 10 ? P.amber : r.gap_pct < -10 ? P.coral : P.green, fontWeight: 700 }}>{r.gap_pct > 0 ? '+' : ''}{r.gap_pct}%</td>
+                    <td style={{ padding: '9px 8px', fontFamily: mono, color: r.gap_pct > 15 ? P.amber : r.gap_pct < -10 ? P.coral : P.green, fontWeight: 700 }}>{r.gap_pct > 0 ? '+' : ''}{r.gap_pct}%</td>
                     <td style={{ padding: '9px 8px' }}><span style={{ background: rgba(c, 0.12), color: c, fontSize: 10, padding: '2px 8px', borderRadius: 10, border: `1px solid ${rgba(c, 0.35)}`, fontWeight: 600, whiteSpace: 'nowrap' }}>{r.gap_signal}</span></td>
                     <td style={{ padding: '9px 8px', color: P.muted, fontFamily: mono }}>{r.job_postings.toLocaleString()}</td>
                   </tr>

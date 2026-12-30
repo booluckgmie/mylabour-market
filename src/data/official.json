@@ -1,0 +1,367 @@
+{
+ "wage_year": 2025,
+ "lfs_state_quarter": "2026 Q3",
+ "national": [
+  {
+   "year": 2020,
+   "median": 2076,
+   "mean": 2954
+  },
+  {
+   "year": 2021,
+   "median": 2256,
+   "mean": 3049
+  },
+  {
+   "year": 2022,
+   "median": 2429,
+   "mean": 3219
+  },
+  {
+   "year": 2023,
+   "median": 2602,
+   "mean": 3441
+  },
+  {
+   "year": 2024,
+   "median": 2793,
+   "mean": 3652
+  },
+  {
+   "year": 2025,
+   "median": 2940,
+   "mean": 3803
+  }
+ ],
+ "industry_range": [
+  {
+   "year": 2020,
+   "high": 5043,
+   "low": 1326
+  },
+  {
+   "year": 2021,
+   "high": 5416,
+   "low": 1517
+  },
+  {
+   "year": 2022,
+   "high": 5486,
+   "low": 1555
+  },
+  {
+   "year": 2023,
+   "high": 5651,
+   "low": 1593
+  },
+  {
+   "year": 2024,
+   "high": 5721,
+   "low": 1698
+  },
+  {
+   "year": 2025,
+   "high": 5990,
+   "low": 1813
+  }
+ ],
+ "industry": [
+  {
+   "code": "P",
+   "name": "Education",
+   "median": 5990,
+   "mean": 6367,
+   "growth": 4.7
+  },
+  {
+   "code": "Q",
+   "name": "Health & social work",
+   "median": 4976,
+   "mean": 5262,
+   "growth": 5.9
+  },
+  {
+   "code": "J",
+   "name": "Information & comms",
+   "median": 4723,
+   "mean": 5511,
+   "growth": 11.6
+  },
+  {
+   "code": "O",
+   "name": "Public admin & defence",
+   "median": 4625,
+   "mean": 4838,
+   "growth": 3.2
+  },
+  {
+   "code": "B",
+   "name": "Mining & quarrying",
+   "median": 4604,
+   "mean": 6175,
+   "growth": 3.5
+  },
+  {
+   "code": "K",
+   "name": "Finance & insurance",
+   "median": 4188,
+   "mean": 4998,
+   "growth": 11.6
+  },
+  {
+   "code": "M",
+   "name": "Professional & technical",
+   "median": 3873,
+   "mean": 5023,
+   "growth": 5.3
+  },
+  {
+   "code": "L",
+   "name": "Real estate",
+   "median": 3785,
+   "mean": 4708,
+   "growth": 4.8
+  },
+  {
+   "code": "D",
+   "name": "Electricity & gas",
+   "median": 3727,
+   "mean": 4256,
+   "growth": 8
+  },
+  {
+   "code": "R",
+   "name": "Arts & recreation",
+   "median": 2688,
+   "mean": 3399,
+   "growth": 1.7
+  },
+  {
+   "code": "H",
+   "name": "Transport & storage",
+   "median": 2664,
+   "mean": 3375,
+   "growth": 3.4
+  },
+  {
+   "code": "C",
+   "name": "Manufacturing",
+   "median": 2663,
+   "mean": 3357,
+   "growth": 6.9
+  },
+  {
+   "code": "E",
+   "name": "Water & waste",
+   "median": 2466,
+   "mean": 3136,
+   "growth": -1
+  },
+  {
+   "code": "F",
+   "name": "Construction",
+   "median": 2270,
+   "mean": 3188,
+   "growth": 10.7
+  },
+  {
+   "code": "N",
+   "name": "Admin & support",
+   "median": 2151,
+   "mean": 2663,
+   "growth": 10.5
+  },
+  {
+   "code": "G",
+   "name": "Wholesale & retail",
+   "median": 2063,
+   "mean": 2739,
+   "growth": 6
+  },
+  {
+   "code": "I",
+   "name": "Accommodation & F&B",
+   "median": 2013,
+   "mean": 2527,
+   "growth": 5.3
+  },
+  {
+   "code": "S",
+   "name": "Other services",
+   "median": 2013,
+   "mean": 2536,
+   "growth": 3.4
+  },
+  {
+   "code": "A",
+   "name": "Agriculture",
+   "median": 1813,
+   "mean": 2575,
+   "growth": 6.8
+  }
+ ],
+ "occupation": [
+  {
+   "code": "managers",
+   "name": "Managers",
+   "median": 6186,
+   "mean": 7344,
+   "growth": 3.3
+  },
+  {
+   "code": "professionals",
+   "name": "Professionals",
+   "median": 6124,
+   "mean": 6747,
+   "growth": 5.2
+  },
+  {
+   "code": "technicians",
+   "name": "Technicians & associates",
+   "median": 3852,
+   "mean": 4256,
+   "growth": 8.8
+  },
+  {
+   "code": "clerical",
+   "name": "Clerical support",
+   "median": 2693,
+   "mean": 3029,
+   "growth": 5.6
+  },
+  {
+   "code": "craft",
+   "name": "Craft & trades",
+   "median": 2173,
+   "mean": 2619,
+   "growth": 10.9
+  },
+  {
+   "code": "operators",
+   "name": "Plant & machine operators",
+   "median": 2083,
+   "mean": 2488,
+   "growth": 7
+  },
+  {
+   "code": "service_sales",
+   "name": "Service & sales",
+   "median": 2035,
+   "mean": 2687,
+   "growth": 4.5
+  },
+  {
+   "code": "agriculture",
+   "name": "Skilled agriculture",
+   "median": 1992,
+   "mean": 2658,
+   "growth": 13.1
+  },
+  {
+   "code": "elementary",
+   "name": "Elementary",
+   "median": 1758,
+   "mean": 2184,
+   "growth": 6.3
+  }
+ ],
+ "states": [
+  {
+   "state": "W.P. Putrajaya",
+   "median": 4828,
+   "mean": 5417,
+   "u_rate": 1.3
+  },
+  {
+   "state": "W.P. Kuala Lumpur",
+   "median": 3938,
+   "mean": 4955,
+   "u_rate": 3.4
+  },
+  {
+   "state": "Selangor",
+   "median": 3547,
+   "mean": 4258,
+   "u_rate": 2
+  },
+  {
+   "state": "Pulau Pinang",
+   "median": 3107,
+   "mean": 3912,
+   "u_rate": 2.7
+  },
+  {
+   "state": "Melaka",
+   "median": 2773,
+   "mean": 3549,
+   "u_rate": 2
+  },
+  {
+   "state": "Negeri Sembilan",
+   "median": 2710,
+   "mean": 3730,
+   "u_rate": 2.4
+  },
+  {
+   "state": "Sarawak",
+   "median": 2707,
+   "mean": 3645,
+   "u_rate": 3
+  },
+  {
+   "state": "Johor",
+   "median": 2688,
+   "mean": 3609,
+   "u_rate": 2.4
+  },
+  {
+   "state": "W.P. Labuan",
+   "median": 2688,
+   "mean": 3887,
+   "u_rate": 4.6
+  },
+  {
+   "state": "Pahang",
+   "median": 2578,
+   "mean": 3434,
+   "u_rate": 2.1
+  },
+  {
+   "state": "Sabah",
+   "median": 2482,
+   "mean": 3421,
+   "u_rate": 5.8
+  },
+  {
+   "state": "Kedah",
+   "median": 2255,
+   "mean": 3148,
+   "u_rate": 2.7
+  },
+  {
+   "state": "Terengganu",
+   "median": 2195,
+   "mean": 3208,
+   "u_rate": 2.8
+  },
+  {
+   "state": "Perak",
+   "median": 2173,
+   "mean": 3233,
+   "u_rate": 3.5
+  },
+  {
+   "state": "Perlis",
+   "median": 2013,
+   "mean": 3401,
+   "u_rate": 2.8
+  },
+  {
+   "state": "Kelantan",
+   "median": 1860,
+   "mean": 3214,
+   "u_rate": 4
+  }
+ ],
+ "services_median": 3043
+}

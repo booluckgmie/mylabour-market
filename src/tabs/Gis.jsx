@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ResponsiveContainer, ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip, Cell } from 'recharts';
 import data from '../data/lmi.json';
+import official from '../data/official.json';
 import { P, rgba, gridProps, stateColor, mono } from '../theme.js';
 import { Panel, Section, StateMap } from '../components/ui.jsx';
 
@@ -33,6 +34,24 @@ export default function Gis() {
               </div>
             );
           })}
+        </div>
+      </Panel>
+      <Panel>
+        <Section title={`Official wages ${official.wage_year} and unemployment ${official.lfs_state_quarter}`} badge="DOSM official" color={P.amber} />
+        <div className="tbl-wrap">
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
+            <thead><tr>{['State', 'Median wage', 'Mean wage', 'Unemployment'].map((h) => <th key={h} style={{ textAlign: 'left', padding: '6px 8px', color: P.muted, borderBottom: `1px solid ${P.border}`, fontSize: 10 }}>{h}</th>)}</tr></thead>
+            <tbody>
+              {official.states.map((s) => (
+                <tr key={s.state} style={{ borderBottom: `1px solid ${P.dim}` }}>
+                  <td style={{ padding: '7px 8px' }}>{s.state}</td>
+                  <td style={{ padding: '7px 8px', fontFamily: mono, color: P.amber, fontWeight: 700 }}>RM{s.median.toLocaleString()}</td>
+                  <td style={{ padding: '7px 8px', fontFamily: mono, color: P.muted }}>RM{s.mean.toLocaleString()}</td>
+                  <td style={{ padding: '7px 8px', fontFamily: mono }}>{s.u_rate}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Panel>
       <Panel>

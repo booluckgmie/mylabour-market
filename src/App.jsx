@@ -48,7 +48,7 @@ export default function App() {
       </main>
       <footer style={{ marginTop: 28, paddingTop: 16, borderTop: `1px solid ${P.border}`, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, fontSize: 10, color: P.muted }}>
         <span>MY-LMI v2.1 · Ahmad Najmi bin Ariffin · Feasibility prototype</span>
-        <span>OpenDOSM (live LFS + 2020–2024 snapshot) · Advertised salary simulated</span>
+        <span>DOSM (live LFS, wages 2025, snapshot 2020–2024) · Advertised salary simulated</span>
       </footer>
     </div>
   );

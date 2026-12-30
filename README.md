@@ -3,7 +3,9 @@
 Dashboard for Malaysia's labour market: salary index, tightness, business/consumer sentiment, state-level scores and the advertised-vs-actual wage gap.
 
 - **Live data:** monthly Labour Force Survey from OpenDOSM (`api.data.gov.my`, dataset `lfs_month`), fetched in the browser.
-- **Snapshot data (2020–2024):** `src/data/lmi.json` (wages, vacancies, BCI/CCI, state scores).
+- **Official wages:** `src/data/official.json`, DOSM wages 2020–2025 by industry, occupation and state, plus quarterly state unemployment. Refresh with `npm run data`.
+- **Formal sector wages (June 2026):** `src/data/formal.json`, copied by hand from the DOSM release.
+- **Snapshot data (2020–2024):** `src/data/lmi.json` (composite index, vacancies, BCI/CCI, state scores). Its salary series does not match the DOSM wages above.
 - **Simulated:** advertised salary by occupation and state. Replace with a SEEK / JobStreet feed before relying on the wage-gap numbers.
 
 ## Run
@@ -27,6 +29,8 @@ src/
   components/ui.jsx  gauge, KPI card, map, tooltips
   hooks/useLiveLfs.js  OpenDOSM fetch
   data/lmi.json      2020–2024 snapshot
+  data/official.json DOSM wages (generated)
+  data/formal.json   DOSM formal sector, June 2026
 ```
 
 MY-LMI = 35% Salary + 25% Employment + 20% Tightness + 20% Sentiment.

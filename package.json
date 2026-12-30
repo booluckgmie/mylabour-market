@@ -5,6 +5,7 @@
   "type": "module",
   "description": "MY Labour Market Index (MY-LMI): OpenDOSM + advertised-salary prototype dashboard",
   "scripts": {
+    "data": "node scripts/fetch-data.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

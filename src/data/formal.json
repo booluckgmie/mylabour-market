@@ -1,0 +1,21 @@
+{
+ "period": "June 2026",
+ "source": "https://www.dosm.gov.my/portal-main/release-content/employee-wages-statistics-formal-sector-q22026",
+ "median": 3000,
+ "median_year_ago": 2864,
+ "employees_m": 7.2,
+ "below_1700_pct": 8.2,
+ "below_1700_pct_year_ago": 10.4,
+ "p10": 1700,
+ "p90": 9600,
+ "states_top": [
+  { "state": "W.P. Kuala Lumpur", "median": 4245 },
+  { "state": "Selangor", "median": 3245 },
+  { "state": "Pulau Pinang", "median": 3000 }
+ ],
+ "states_bottom": [
+  { "state": "Sabah", "median": 2045 },
+  { "state": "Perlis", "median": 1864 },
+  { "state": "Kelantan", "median": 1827 }
+ ]
+}
