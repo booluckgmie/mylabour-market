@@ -61,10 +61,19 @@ const inputs = national.map(({ year: y }) => {
     inflation: +((cpi(y) / cpi(y - 1) - 1) * 100).toFixed(2),
     u_rate: l.u_rate,
     unemployed_k: l.lf_unemployed,
+    employed_k: l.lf_employed,
+    p_rate: l.p_rate,
   };
 });
 
+const SECTORS = { mining: 'Mining & quarrying', services: 'Services', manufacturing: 'Manufacturing', construction: 'Construction', agriculture: 'Agriculture' };
+const sectorSeries = Object.entries(SECTORS).map(([code, name]) => ({
+  code, name,
+  years: sectors.filter((r) => r.sector === code).sort((a, b) => year(a) - year(b)).map((r) => ({ year: year(r), ...pick(r) })),
+}));
+
 const out = {
+  sectors: sectorSeries,
   inputs,
   wage_year: latest,
   lfs_state_quarter: `${lfsDate.slice(0, 4)} Q${Math.floor(+lfsDate.slice(5, 7) / 3) + 1}`,
@@ -77,7 +86,9 @@ const out = {
   occupation: byGroup(occupation, 'occupation', OCCUPATIONS),
   states: state.filter((r) => year(r) === latest && r.state !== 'Malaysia').map((r) => ({
     state: r.state, ...pick(r),
+    growth: +((r.wages_median / state.find((p) => p.state === r.state && year(p) === year(r) - 1).wages_median - 1) * 100).toFixed(1),
     u_rate: lfs.find((l) => l.state === r.state && l.date === lfsDate)?.u_rate ?? null,
+    p_rate: lfs.find((l) => l.state === r.state && l.date === lfsDate)?.p_rate ?? null,
   })).sort((a, b) => b.median - a.median),
   services_median: sectors.find((r) => r.sector === 'services' && year(r) === latest).wages_median,
 };

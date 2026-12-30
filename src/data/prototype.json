@@ -1,0 +1,546 @@
+{
+ "t_lmi_composite": [
+  {
+   "year": 2020,
+   "lmi_composite": 48.64,
+   "salary_component": 20.47,
+   "tightness_component": 41.39,
+   "employment_component": 100,
+   "sentiment_component": 41,
+   "salary_index": 96.14,
+   "unemployment_rate": 3.84,
+   "tightness_ratio": 0.6208,
+   "market_condition": "Slack",
+   "market_signal": "Weak",
+   "bci": 42.7,
+   "cci": 87.1
+  },
+  {
+   "year": 2021,
+   "lmi_composite": 60.49,
+   "salary_component": 51.03,
+   "tightness_component": 65.99,
+   "employment_component": 100,
+   "sentiment_component": 53.1,
+   "salary_index": 100,
+   "unemployment_rate": 3.42,
+   "tightness_ratio": 0.9899,
+   "market_condition": "Moderate",
+   "market_signal": "Moderate",
+   "bci": 46.7,
+   "cci": 98.5
+  },
+  {
+   "year": 2022,
+   "lmi_composite": 68.17,
+   "salary_component": 68.37,
+   "tightness_component": 70.04,
+   "employment_component": 100,
+   "sentiment_component": 56.5,
+   "salary_index": 105.31,
+   "unemployment_rate": 3.3,
+   "tightness_ratio": 1.0506,
+   "market_condition": "Tight",
+   "market_signal": "Moderate",
+   "bci": 49.6,
+   "cci": 98.8
+  },
+  {
+   "year": 2023,
+   "lmi_composite": 76.09,
+   "salary_component": 87.07,
+   "tightness_component": 72.76,
+   "employment_component": 100,
+   "sentiment_component": 59.7,
+   "salary_index": 111.12,
+   "unemployment_rate": 3.27,
+   "tightness_ratio": 1.0895,
+   "market_condition": "Tight",
+   "market_signal": "Strong",
+   "bci": 51.6,
+   "cci": 100.1
+  },
+  {
+   "year": 2024,
+   "lmi_composite": 75.39,
+   "salary_component": 100,
+   "tightness_component": 66.91,
+   "employment_component": 100,
+   "sentiment_component": 61.8,
+   "salary_index": 116.34,
+   "unemployment_rate": 3.33,
+   "tightness_ratio": 1.0036,
+   "market_condition": "Tight",
+   "market_signal": "Strong",
+   "bci": 52.2,
+   "cci": 102.4
+  }
+ ],
+ "t_salary_index": [
+  {
+   "year": 2020,
+   "salary_index": 96.14,
+   "index_growth_pct": null,
+   "weighted_mean_wage_myr": 3397.78,
+   "wage_ratio_high_low": 3.33,
+   "highest_sector_wage": 5615,
+   "lowest_sector_wage": 1686
+  },
+  {
+   "year": 2021,
+   "salary_index": 100,
+   "index_growth_pct": 4.01,
+   "weighted_mean_wage_myr": 3534.08,
+   "wage_ratio_high_low": 3.39,
+   "highest_sector_wage": 5867,
+   "lowest_sector_wage": 1729
+  },
+  {
+   "year": 2022,
+   "salary_index": 105.31,
+   "index_growth_pct": 5.31,
+   "weighted_mean_wage_myr": 3721.67,
+   "wage_ratio_high_low": 3.59,
+   "highest_sector_wage": 6233,
+   "lowest_sector_wage": 1736
+  },
+  {
+   "year": 2023,
+   "salary_index": 111.12,
+   "index_growth_pct": 5.52,
+   "weighted_mean_wage_myr": 3926.95,
+   "wage_ratio_high_low": 3.6,
+   "highest_sector_wage": 6650,
+   "lowest_sector_wage": 1845
+  },
+  {
+   "year": 2024,
+   "salary_index": 116.34,
+   "index_growth_pct": 4.7,
+   "weighted_mean_wage_myr": 4111.52,
+   "wage_ratio_high_low": 3.87,
+   "highest_sector_wage": 7103,
+   "lowest_sector_wage": 1837
+  }
+ ],
+ "t_tightness": [
+  {
+   "year": 2020,
+   "total_vacancies": 378642,
+   "total_hires": 245459,
+   "hard_to_fill": 64662,
+   "unemployment_rate": 3.84,
+   "employed_millions": 15.876,
+   "tightness_ratio": 0.6208,
+   "market_condition": "Slack"
+  },
+  {
+   "year": 2021,
+   "total_vacancies": 547581,
+   "total_hires": 359839,
+   "hard_to_fill": 96328,
+   "unemployment_rate": 3.42,
+   "employed_millions": 16.151,
+   "tightness_ratio": 0.9899,
+   "market_condition": "Moderate"
+  },
+  {
+   "year": 2022,
+   "total_vacancies": 565983,
+   "total_hires": 368239,
+   "hard_to_fill": 104328,
+   "unemployment_rate": 3.3,
+   "employed_millions": 16.325,
+   "tightness_ratio": 1.0506,
+   "market_condition": "Tight"
+  },
+  {
+   "year": 2023,
+   "total_vacancies": 584376,
+   "total_hires": 387997,
+   "hard_to_fill": 95697,
+   "unemployment_rate": 3.27,
+   "employed_millions": 16.442,
+   "tightness_ratio": 1.0895,
+   "market_condition": "Tight"
+  },
+  {
+   "year": 2024,
+   "total_vacancies": 573210,
+   "total_hires": 371585,
+   "hard_to_fill": 98420,
+   "unemployment_rate": 3.33,
+   "employed_millions": 16.558,
+   "tightness_ratio": 1.0036,
+   "market_condition": "Tight"
+  }
+ ],
+ "t_sentiment": [
+  {
+   "year": 2020,
+   "bci": 42.7,
+   "bci_outlook": 44.3,
+   "cci": 87.1,
+   "cci_future": 95.6,
+   "bci_score": 39.3,
+   "cci_score": 42.7,
+   "sentiment_composite": 41
+  },
+  {
+   "year": 2021,
+   "bci": 46.7,
+   "bci_outlook": 50.1,
+   "cci": 98.5,
+   "cci_future": 107.7,
+   "bci_score": 48.3,
+   "cci_score": 58,
+   "sentiment_composite": 53.1
+  },
+  {
+   "year": 2022,
+   "bci": 49.6,
+   "bci_outlook": 50.6,
+   "cci": 98.8,
+   "cci_future": 105.8,
+   "bci_score": 54.6,
+   "cci_score": 58.4,
+   "sentiment_composite": 56.5
+  },
+  {
+   "year": 2023,
+   "bci": 51.6,
+   "bci_outlook": 53.9,
+   "cci": 100.1,
+   "cci_future": 108.3,
+   "bci_score": 59.2,
+   "cci_score": 60.1,
+   "sentiment_composite": 59.7
+  },
+  {
+   "year": 2024,
+   "bci": 52.2,
+   "bci_outlook": 55.6,
+   "cci": 102.4,
+   "cci_future": 113.6,
+   "bci_score": 60.4,
+   "cci_score": 63.2,
+   "sentiment_composite": 61.8
+  }
+ ],
+ "t_state_lmi_2024": [
+  {
+   "state": "W.P. Kuala Lumpur",
+   "state_lmi_score": 90.6,
+   "adv_median_salary": 5309,
+   "unemployment_rate": 2.95,
+   "total_postings": 48320,
+   "apps_per_posting": 28.4,
+   "lat": 3.139,
+   "lon": 101.687
+  },
+  {
+   "state": "W.P. Putrajaya",
+   "state_lmi_score": 90.5,
+   "adv_median_salary": 5206,
+   "unemployment_rate": 2.55,
+   "total_postings": 8210,
+   "apps_per_posting": 22.1,
+   "lat": 2.926,
+   "lon": 101.696
+  },
+  {
+   "state": "Selangor",
+   "state_lmi_score": 82,
+   "adv_median_salary": 4871,
+   "unemployment_rate": 3,
+   "total_postings": 62140,
+   "apps_per_posting": 24.8,
+   "lat": 3.074,
+   "lon": 101.518
+  },
+  {
+   "state": "Pulau Pinang",
+   "state_lmi_score": 79.2,
+   "adv_median_salary": 4712,
+   "unemployment_rate": 3.05,
+   "total_postings": 29850,
+   "apps_per_posting": 21.6,
+   "lat": 5.414,
+   "lon": 100.329
+  },
+  {
+   "state": "Johor",
+   "state_lmi_score": 73.9,
+   "adv_median_salary": 4577,
+   "unemployment_rate": 3.3,
+   "total_postings": 38620,
+   "apps_per_posting": 19.8,
+   "lat": 1.485,
+   "lon": 103.762
+  },
+  {
+   "state": "Negeri Sembilan",
+   "state_lmi_score": 68.4,
+   "adv_median_salary": 4210,
+   "unemployment_rate": 3.3,
+   "total_postings": 12480,
+   "apps_per_posting": 18.2,
+   "lat": 2.726,
+   "lon": 101.942
+  },
+  {
+   "state": "Melaka",
+   "state_lmi_score": 67.1,
+   "adv_median_salary": 4090,
+   "unemployment_rate": 3.15,
+   "total_postings": 10960,
+   "apps_per_posting": 17.9,
+   "lat": 2.19,
+   "lon": 102.25
+  },
+  {
+   "state": "Perak",
+   "state_lmi_score": 58.2,
+   "adv_median_salary": 3680,
+   "unemployment_rate": 3.75,
+   "total_postings": 16420,
+   "apps_per_posting": 15.4,
+   "lat": 4.592,
+   "lon": 101.09
+  },
+  {
+   "state": "Pahang",
+   "state_lmi_score": 55.8,
+   "adv_median_salary": 3520,
+   "unemployment_rate": 3.5,
+   "total_postings": 9840,
+   "apps_per_posting": 14.1,
+   "lat": 3.813,
+   "lon": 103.326
+  },
+  {
+   "state": "Terengganu",
+   "state_lmi_score": 53.1,
+   "adv_median_salary": 3410,
+   "unemployment_rate": 3.95,
+   "total_postings": 7620,
+   "apps_per_posting": 13.2,
+   "lat": 5.312,
+   "lon": 103.132
+  },
+  {
+   "state": "Sarawak",
+   "state_lmi_score": 51.4,
+   "adv_median_salary": 3380,
+   "unemployment_rate": 4.2,
+   "total_postings": 18750,
+   "apps_per_posting": 12.8,
+   "lat": 1.553,
+   "lon": 110.359
+  },
+  {
+   "state": "Sabah",
+   "state_lmi_score": 44.8,
+   "adv_median_salary": 3120,
+   "unemployment_rate": 5.1,
+   "total_postings": 15340,
+   "apps_per_posting": 11.5,
+   "lat": 5.979,
+   "lon": 116.075
+  },
+  {
+   "state": "Kedah",
+   "state_lmi_score": 44.2,
+   "adv_median_salary": 3050,
+   "unemployment_rate": 4.5,
+   "total_postings": 11280,
+   "apps_per_posting": 12.1,
+   "lat": 6.118,
+   "lon": 100.369
+  },
+  {
+   "state": "Kelantan",
+   "state_lmi_score": 41.5,
+   "adv_median_salary": 2970,
+   "unemployment_rate": 4.8,
+   "total_postings": 8930,
+   "apps_per_posting": 11.8,
+   "lat": 6.125,
+   "lon": 102.238
+  },
+  {
+   "state": "Perlis",
+   "state_lmi_score": 40.8,
+   "adv_median_salary": 2890,
+   "unemployment_rate": 4,
+   "total_postings": 3420,
+   "apps_per_posting": 12.4,
+   "lat": 6.445,
+   "lon": 100.199
+  },
+  {
+   "state": "W.P. Labuan",
+   "state_lmi_score": 58.9,
+   "adv_median_salary": 3780,
+   "unemployment_rate": 3.6,
+   "total_postings": 4120,
+   "apps_per_posting": 15.8,
+   "lat": 5.283,
+   "lon": 115.231
+  }
+ ],
+ "t_wage_gap_2024": [
+  {
+   "occupation": "Software Engineer",
+   "sector": "ICT",
+   "advertised_median_myr": 6884,
+   "actual_median_myr": 5815,
+   "gap_adv_minus_actual": 1069,
+   "gap_pct": 18.4,
+   "gap_signal": "Overpriced ads",
+   "job_postings": 12840
+  },
+  {
+   "occupation": "Data Analyst / Scientist",
+   "sector": "ICT",
+   "advertised_median_myr": 6510,
+   "actual_median_myr": 5492,
+   "gap_adv_minus_actual": 1018,
+   "gap_pct": 18.5,
+   "gap_signal": "Overpriced ads",
+   "job_postings": 9620
+  },
+  {
+   "occupation": "Financial Analyst",
+   "sector": "Finance & Insurance",
+   "advertised_median_myr": 5820,
+   "actual_median_myr": 5124,
+   "gap_adv_minus_actual": 696,
+   "gap_pct": 13.6,
+   "gap_signal": "Overpriced ads",
+   "job_postings": 7210
+  },
+  {
+   "occupation": "Civil / Structural Engineer",
+   "sector": "Construction",
+   "advertised_median_myr": 4560,
+   "actual_median_myr": 2254,
+   "gap_adv_minus_actual": 2306,
+   "gap_pct": 102.3,
+   "gap_signal": "Overpriced ads",
+   "job_postings": 5840
+  },
+  {
+   "occupation": "HR Manager",
+   "sector": "Services",
+   "advertised_median_myr": 5140,
+   "actual_median_myr": 3490,
+   "gap_adv_minus_actual": 1650,
+   "gap_pct": 47.3,
+   "gap_signal": "Overpriced ads",
+   "job_postings": 4320
+  },
+  {
+   "occupation": "Nurse / Medical Officer",
+   "sector": "Healthcare",
+   "advertised_median_myr": 3980,
+   "actual_median_myr": 3698,
+   "gap_adv_minus_actual": 282,
+   "gap_pct": 7.6,
+   "gap_signal": "Aligned",
+   "job_postings": 6150
+  },
+  {
+   "occupation": "Sales Executive",
+   "sector": "Services",
+   "advertised_median_myr": 3240,
+   "actual_median_myr": 3490,
+   "gap_adv_minus_actual": -250,
+   "gap_pct": -7.2,
+   "gap_signal": "Underpriced ads",
+   "job_postings": 18420
+  },
+  {
+   "occupation": "Admin / Clerical",
+   "sector": "Services",
+   "advertised_median_myr": 2950,
+   "actual_median_myr": 3490,
+   "gap_adv_minus_actual": -540,
+   "gap_pct": -15.5,
+   "gap_signal": "Underpriced ads",
+   "job_postings": 22680
+  },
+  {
+   "occupation": "Machine Operator",
+   "sector": "Manufacturing",
+   "advertised_median_myr": 2380,
+   "actual_median_myr": 2556,
+   "gap_adv_minus_actual": -176,
+   "gap_pct": -6.9,
+   "gap_signal": "Aligned",
+   "job_postings": 14210
+  },
+  {
+   "occupation": "General Worker",
+   "sector": "Manufacturing",
+   "advertised_median_myr": 1840,
+   "actual_median_myr": 2556,
+   "gap_adv_minus_actual": -716,
+   "gap_pct": -28,
+   "gap_signal": "Underpriced ads",
+   "job_postings": 24850
+  }
+ ],
+ "sector_wages_2024": [
+  {
+   "sector": "ICT",
+   "wage": 6108,
+   "growth": 6.5
+  },
+  {
+   "sector": "Finance & Insurance",
+   "wage": 5542,
+   "growth": 5.8
+  },
+  {
+   "sector": "Mining & Quarrying",
+   "wage": 5143,
+   "growth": 5.5
+  },
+  {
+   "sector": "Utilities",
+   "wage": 4210,
+   "growth": 4.2
+  },
+  {
+   "sector": "Healthcare",
+   "wage": 4120,
+   "growth": 5
+  },
+  {
+   "sector": "Services",
+   "wage": 3378,
+   "growth": 4.8
+  },
+  {
+   "sector": "Education",
+   "wage": 3842,
+   "growth": 3.8
+  },
+  {
+   "sector": "Manufacturing",
+   "wage": 2823,
+   "growth": 4
+  },
+  {
+   "sector": "Construction",
+   "wage": 2395,
+   "growth": 3.4
+  },
+  {
+   "sector": "Agriculture",
+   "wage": 1835,
+   "growth": 2.9
+  }
+ ]
+}

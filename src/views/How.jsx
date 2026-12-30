@@ -33,11 +33,17 @@ export default function How({ row, weights, setWeights }) {
           ))}
         </ul>
         <p>The weights and the 0 and 100 points are choices made for this app. DOSM does not publish a job market score.</p>
+        <h2>Data pipeline and next steps</h2>
+        <ul className="list">
+          <li><p><code>npm run data</code> fetches DOSM datasets from api.data.gov.my and writes official.json. Quarterly vacancies, jobs created and confidence are entered from DOSM releases.</p></li>
+          <li><p>Next: a scheduled GitHub Action to refresh the data monthly, a real job-advert salary feed for the wage gap, map boundaries in place of markers, finer district figures, and a two-quarter forecast.</p></li>
+        </ul>
         <h2>Sources</h2>
         <ul className="list">
           <li><p>Wages, prices (CPI) and unemployment: DOSM via api.data.gov.my.</p></li>
           <li><p>{quarterly.vacancies_k.source}</p></li>
           <li><p>{quarterly.business_confidence.source}</p></li>
+          <li><p>{quarterly.jobs_created_k.source}</p></li>
         </ul>
       </section>
     </div>

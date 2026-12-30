@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Today from './views/Today.jsx';
 import MyPay from './views/MyPay.jsx';
@@ -11,7 +11,9 @@ import { scoreYears, DEFAULT_WEIGHTS } from './lib/score.js';
 import official from './data/official.json';
 import quarterly from './data/quarterly.json';
 
-const VIEWS = [['today', 'Today'], ['pay', 'My pay'], ['states', 'States'], ['how', 'How it works']];
+const Trends = lazy(() => import('./views/Trends.jsx'));
+
+const VIEWS = [['today', 'Today'], ['pay', 'My pay'], ['states', 'States'], ['trends', 'Trends'], ['how', 'Method']];
 const fromHash = () => VIEWS.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'today';
 const firstVisit = () => { try { return !localStorage.getItem('toured'); } catch { return false; } };
 
@@ -66,6 +68,9 @@ export default function App() {
         {view === 'today' && <Today rows={rows} year={year} setYear={setYear} live={live} />}
         {view === 'pay' && <MyPay />}
         {view === 'states' && <States />}
+        {view === 'trends' && (
+          <Suspense fallback={<div className="wrap page" />}><Trends lfs={lfs} /></Suspense>
+        )}
         {view === 'how' && <How row={rows.find((r) => r.year === year)} weights={weights} setWeights={setWeights} />}
       </main>
       {step !== null && <Tutorial step={step} setStep={endTour} goTo={goTo} />}

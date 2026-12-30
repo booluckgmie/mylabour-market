@@ -30,6 +30,8 @@ export default function States() {
             <p className="display">{rm(s.median)}</p>
             <p>Typical monthly pay, {official.wage_year}</p>
             <p>Average {rm(s.mean)}</p>
+            <p>{s.growth >= 0 ? '+' : ''}{s.growth}% on {official.wage_year - 1}</p>
+            <p>{s.p_rate}% of adults working or looking</p>
             <p className={alert ? 'warn' : ''}>{s.u_rate.toFixed(1)}% unemployed, {official.lfs_state_quarter}{alert && ' · highest in Malaysia'}</p>
           </div>
           <Tank level={(s.median / max) * 100} label={`Typical pay in ${s.state} against the highest state`} alert={alert} />

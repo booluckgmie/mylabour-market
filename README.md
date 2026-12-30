@@ -5,7 +5,8 @@ Malaysia's job market as one score out of 100, built from Department of Statisti
 - **Today:** the score for 2020-2025 over a city scene whose weather follows it.
 - **My pay:** compare your salary with the median nationally, in your industry and in your state.
 - **States:** a map and ranking of median pay and unemployment for 16 states and territories. Basemaps: Esri Streets (default), Esri Light Gray, OpenTopoMap and OSM Standard, none needing a key. OSM Standard needs the page to be served from a web server.
-- **How it works:** the formulas, the sources and sliders to change the weights.
+- **Trends:** summary, pay, jobs, business confidence, the wage gap (simulated adverts) and an archive of the earlier prototype's figures.
+- **Method:** the formulas, the sources and sliders to change the weights.
 - Light and dark view, first-visit tour, phone layout.
 
 ## Run
@@ -45,7 +46,7 @@ The weights and anchor points are choices made for this app, not a DOSM standard
 | File | Content | How to update |
 |---|---|---|
 | `src/data/official.json` | Wages, CPI, unemployment, state figures | `npm run data` |
-| `src/data/quarterly.json` | Vacancies and business confidence by quarter | By hand from DOSM releases |
+| `src/data/quarterly.json` | Vacancies, jobs created and business confidence by quarter | By hand from DOSM releases |
 | `src/data/formal.json` | Formal sector wages, June 2026 | By hand from the DOSM release |
 
 The latest monthly unemployment rate is also fetched in the browser from `api.data.gov.my`.
@@ -72,6 +73,7 @@ mylabour-market/
     ├── App.jsx             views, navigation, theme, tour
     ├── styles.css          tokens, layout, motion
     ├── components/
+    │   ├── Columns.jsx
     │   ├── Scene.jsx
     │   ├── StateMap.jsx    Leaflet map and layer switcher
     │   ├── Tank.jsx
@@ -80,6 +82,7 @@ mylabour-market/
     │   ├── Today.jsx
     │   ├── MyPay.jsx
     │   ├── States.jsx
+    │   ├── Trends.jsx
     │   └── How.jsx
     ├── hooks/
     │   ├── useCountUp.js
@@ -91,5 +94,6 @@ mylabour-market/
         ├── official.json
         ├── quarterly.json
         ├── state-coords.json
+        ├── prototype.json   earlier figures, shown as an archive
         └── formal.json
 ```
