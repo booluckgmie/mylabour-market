@@ -4,7 +4,7 @@ Malaysia's job market as one score out of 100, built from Department of Statisti
 
 - **Today:** the score for 2020-2025 over a city scene whose weather follows it.
 - **My pay:** compare your salary with the median nationally, in your industry and in your state.
-- **States:** median pay and unemployment for 16 states and territories.
+- **States:** a map and ranking of median pay and unemployment for 16 states and territories. Basemaps: Esri Streets (default), Esri Light Gray, OpenTopoMap and OSM Standard, none needing a key. OSM Standard needs the page to be served from a web server.
 - **How it works:** the formulas, the sources and sliders to change the weights.
 - Light and dark view, first-visit tour, phone layout.
 
@@ -73,6 +73,7 @@ mylabour-market/
     ├── styles.css          tokens, layout, motion
     ├── components/
     │   ├── Scene.jsx
+    │   ├── StateMap.jsx    Leaflet map and layer switcher
     │   ├── Tank.jsx
     │   └── Tutorial.jsx
     ├── views/
@@ -89,5 +90,6 @@ mylabour-market/
     └── data/
         ├── official.json
         ├── quarterly.json
+        ├── state-coords.json
         └── formal.json
 ```
