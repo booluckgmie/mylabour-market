@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import Tank, { Level } from '../components/Tank.jsx';
+import official from '../data/official.json';
+
+const rm = (v) => `RM${v.toLocaleString('en-MY')}`;
+const highest = [...official.states].sort((a, b) => b.u_rate - a.u_rate)[0];
+const max = official.states[0].median;
+
+export default function States() {
+  const [name, setName] = useState(official.states[0].state);
+  const s = official.states.find((x) => x.state === name);
+  const alert = s.state === highest.state;
+  return (
+    <div className="wrap page split reverse">
+      <section className="glass sticky" aria-live="polite" key={s.state}>
+        <h2>{s.state}</h2>
+        <div className="compare">
+          <div>
+            <p className="display">{rm(s.median)}</p>
+            <p>Typical monthly pay, {official.wage_year}</p>
+            <p>Average {rm(s.mean)}</p>
+            <p className={alert ? 'warn' : ''}>{s.u_rate.toFixed(1)}% unemployed, {official.lfs_state_quarter}{alert && ' · highest in Malaysia'}</p>
+          </div>
+          <Tank level={(s.median / max) * 100} label={`Typical pay in ${s.state} against the highest state`} alert={alert} />
+        </div>
+      </section>
+      <section className="glass">
+        <h1>States by typical pay</h1>
+        <ul className="list">
+          {official.states.map((x, i) => (
+            <li key={x.state}>
+              <button type="button" className={`row-button${x.state === highest.state ? ' attention' : ''}`} aria-pressed={x.state === name} onClick={() => setName(x.state)}>
+                <span className="line"><strong>{i + 1}. {x.state}</strong><span>{rm(x.median)}</span></span>
+                <Level level={(x.median / max) * 100} alert={x.state === highest.state} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="micro">Orange marks the state with the highest unemployment. Sources: DOSM wages {official.wage_year} and Labour Force Survey {official.lfs_state_quarter}.</p>
+      </section>
+    </div>
+  );
+}

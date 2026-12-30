@@ -47,7 +47,25 @@ const byGroup = (rows, key, names) => Object.entries(names).map(([code, name]) =
 }).sort((a, b) => b.median - a.median);
 
 const lfsDate = lfs.map((r) => r.date).sort().at(-1);
+const cpiRows = (await get('cpi_annual')).filter((r) => r.division === 'overall');
+const cpi = (y) => cpiRows.find((r) => year(r) === y).index;
+const lfsYear = await get('lfs_year');
+// One row of score inputs per year. 2019 is read only to work out 2020 wage growth.
+const allSectors = await get('wages_sector');
+const wageMean = (y) => allSectors.find((r) => r.sector === 'overall' && r.sex === 'both' && year(r) === y).wages_mean;
+const inputs = national.map(({ year: y }) => {
+  const l = lfsYear.find((r) => year(r) === y);
+  return {
+    year: y,
+    wage_growth: +((wageMean(y) / wageMean(y - 1) - 1) * 100).toFixed(2),
+    inflation: +((cpi(y) / cpi(y - 1) - 1) * 100).toFixed(2),
+    u_rate: l.u_rate,
+    unemployed_k: l.lf_unemployed,
+  };
+});
+
 const out = {
+  inputs,
   wage_year: latest,
   lfs_state_quarter: `${lfsDate.slice(0, 4)} Q${Math.floor(+lfsDate.slice(5, 7) / 3) + 1}`,
   national,

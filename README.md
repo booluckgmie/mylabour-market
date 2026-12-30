@@ -1,36 +1,93 @@
-# MY Labour Market Index (MY-LMI)
+# MY Labour Market Index
 
-Dashboard for Malaysia's labour market: salary index, tightness, business/consumer sentiment, state-level scores and the advertised-vs-actual wage gap.
+Malaysia's job market as one score out of 100, built from Department of Statistics Malaysia (DOSM) data. React + Vite, no backend.
 
-- **Live data:** monthly Labour Force Survey from OpenDOSM (`api.data.gov.my`, dataset `lfs_month`), fetched in the browser.
-- **Official wages:** `src/data/official.json`, DOSM wages 2020–2025 by industry, occupation and state, plus quarterly state unemployment. Refresh with `npm run data`.
-- **Formal sector wages (June 2026):** `src/data/formal.json`, copied by hand from the DOSM release.
-- **Snapshot data (2020–2024):** `src/data/lmi.json` (composite index, vacancies, BCI/CCI, state scores). Its salary series does not match the DOSM wages above.
-- **Simulated:** advertised salary by occupation and state. Replace with a SEEK / JobStreet feed before relying on the wage-gap numbers.
+- **Today:** the score for 2020-2025 over a city scene whose weather follows it.
+- **My pay:** compare your salary with the median nationally, in your industry and in your state.
+- **States:** median pay and unemployment for 16 states and territories.
+- **How it works:** the formulas, the sources and sliders to change the weights.
+- Light and dark view, first-visit tour, phone layout.
 
 ## Run
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
+npm test
 npm run build    # output in dist/
 ```
 
-## Deploy
+## Put it on GitHub and Vercel
 
-Vercel: import this repo. The framework preset is Vite, build command `npm run build`, output `dist` (already set in `vercel.json`).
+1. Merge this branch into `main` on GitHub.
+2. In Vercel choose **Add New > Project** and import `booluckgmie/mylabour-market`.
+3. Keep the detected settings (framework Vite, build `npm run build`, output `dist`) and select **Deploy**.
 
-## Structure
+No environment variables are needed. Each later push to `main` redeploys.
+
+## The score
+
+| Factor | Weight | Measure | Scores 0 | Scores 100 |
+|---|---|---|---|---|
+| Pay | 35% | Mean wage growth after inflation | -5% | +5% |
+| Jobs | 25% | Unemployment rate | 6% | 2% |
+| Openings | 20% | Private sector vacancies per unemployed person | 0 | 0.5 |
+| Business mood | 20% | DOSM business confidence, year average | -15 | +15 |
+
+| Year | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|---|
+| Score | 20 | 43 | 64 | 73 | 77 | 73 |
+
+The weights and anchor points are choices made for this app, not a DOSM standard. Edit them in `src/lib/score.js`.
+
+## Data
+
+| File | Content | How to update |
+|---|---|---|
+| `src/data/official.json` | Wages, CPI, unemployment, state figures | `npm run data` |
+| `src/data/quarterly.json` | Vacancies and business confidence by quarter | By hand from DOSM releases |
+| `src/data/formal.json` | Formal sector wages, June 2026 | By hand from the DOSM release |
+
+The latest monthly unemployment rate is also fetched in the browser from `api.data.gov.my`.
+
+Business confidence for 2023 and 2024 comes from DOSM and Bernama coverage found by web search, because those DOSM PDFs did not download. Check them against the DOSM releases before citing the 2023 or 2024 score.
+
+## Folder tree
 
 ```
-src/
-  App.jsx            shell and tabs
-  tabs/              Overview, Salary, Tightness, Sentiment, Gis, Gap, Method
-  components/ui.jsx  gauge, KPI card, map, tooltips
-  hooks/useLiveLfs.js  OpenDOSM fetch
-  data/lmi.json      2020–2024 snapshot
-  data/official.json DOSM wages (generated)
-  data/formal.json   DOSM formal sector, June 2026
+mylabour-market/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vercel.json
+├── vite.config.js
+├── docs/
+│   └── DESIGN.md           layout, components, tokens
+├── scripts/
+│   └── fetch-data.mjs      refreshes official.json
+├── test/
+│   └── score.test.js
+└── src/
+    ├── main.jsx
+    ├── App.jsx             views, navigation, theme, tour
+    ├── styles.css          tokens, layout, motion
+    ├── components/
+    │   ├── Scene.jsx
+    │   ├── Tank.jsx
+    │   └── Tutorial.jsx
+    ├── views/
+    │   ├── Today.jsx
+    │   ├── MyPay.jsx
+    │   ├── States.jsx
+    │   └── How.jsx
+    ├── hooks/
+    │   ├── useCountUp.js
+    │   ├── useLiveLfs.js
+    │   └── useTheme.js
+    ├── lib/
+    │   └── score.js
+    └── data/
+        ├── official.json
+        ├── quarterly.json
+        └── formal.json
 ```
-
-MY-LMI = 35% Salary + 25% Employment + 20% Tightness + 20% Sentiment.

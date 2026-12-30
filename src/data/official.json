@@ -1,4 +1,48 @@
 {
+ "inputs": [
+  {
+   "year": 2020,
+   "wage_growth": -8.37,
+   "inflation": -1.14,
+   "u_rate": 4.5,
+   "unemployed_k": 686.6
+  },
+  {
+   "year": 2021,
+   "wage_growth": 3.22,
+   "inflation": 2.48,
+   "u_rate": 4.6,
+   "unemployed_k": 707.6
+  },
+  {
+   "year": 2022,
+   "wage_growth": 5.58,
+   "inflation": 3.38,
+   "u_rate": 3.9,
+   "unemployed_k": 614.5
+  },
+  {
+   "year": 2023,
+   "wage_growth": 6.9,
+   "inflation": 2.49,
+   "u_rate": 3.4,
+   "unemployed_k": 553.4
+  },
+  {
+   "year": 2024,
+   "wage_growth": 6.13,
+   "inflation": 1.83,
+   "u_rate": 3.2,
+   "unemployed_k": 534.1
+  },
+  {
+   "year": 2025,
+   "wage_growth": 4.13,
+   "inflation": 1.38,
+   "u_rate": 3,
+   "unemployed_k": 507.2
+  }
+ ],
  "wage_year": 2025,
  "lfs_state_quarter": "2026 Q3",
  "national": [
