@@ -8,7 +8,7 @@ const StateMap = lazy(() => import('../components/StateMap.jsx'));
 const rm = (v) => `RM${v.toLocaleString('en-MY')}`;
 const highest = [...official.states].sort((a, b) => b.u_rate - a.u_rate)[0];
 const national = official.national.at(-1);
-const jobless = official.inputs.at(-1).u_rate;
+const jobless = official.quarters.at(-1).u_rate;
 
 export default function States() {
   const [name, setName] = useState(official.states[0].state);
@@ -35,7 +35,7 @@ export default function States() {
               ]} />
             </div>
             <div>
-              <p className="micro">Unemployment (state {official.lfs_state_quarter}, Malaysia {national.year})</p>
+              <p className="micro">Unemployment, {official.lfs_state_quarter}</p>
               <Bars max={highest.u_rate} items={[
                 { label: 'This state', value: s.u_rate, text: `${s.u_rate.toFixed(1)}%`, strong: true, alert },
                 { label: 'Malaysia', value: jobless, text: `${jobless.toFixed(1)}%` },

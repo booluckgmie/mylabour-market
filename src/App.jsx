@@ -7,7 +7,7 @@ import How from './views/How.jsx';
 import Tutorial from './components/Tutorial.jsx';
 import { useTheme } from './hooks/useTheme.js';
 import { useLiveLfs } from './hooks/useLiveLfs.js';
-import { scoreYears, DEFAULT_WEIGHTS } from './lib/score.js';
+import { allInputs, scoreYears, DEFAULT_WEIGHTS } from './lib/score.js';
 import official from './data/official.json';
 import quarterly from './data/quarterly.json';
 
@@ -21,7 +21,7 @@ export default function App() {
   const [view, setView] = useState(fromHash);
   const [theme, toggleTheme] = useTheme();
   const [weights, setWeights] = useState(DEFAULT_WEIGHTS);
-  const rows = useMemo(() => scoreYears(official.inputs, quarterly, weights), [weights]);
+  const rows = useMemo(() => scoreYears(allInputs(official), quarterly, weights), [weights]);
   const [year, setYear] = useState(rows.at(-1).year);
   const [step, setStep] = useState(() => (firstVisit() ? 0 : null));
   const lfs = useLiveLfs();

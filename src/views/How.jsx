@@ -1,6 +1,6 @@
 import { Dial } from '../components/Charts.jsx';
 import { useCountUp } from '../hooks/useCountUp.js';
-import { FACTORS, DEFAULT_WEIGHTS, verdict } from '../lib/score.js';
+import { FACTORS, DEFAULT_WEIGHTS, verdict, yearLabel } from '../lib/score.js';
 import quarterly from '../data/quarterly.json';
 
 export default function How({ row, weights, setWeights }) {
@@ -13,7 +13,7 @@ export default function How({ row, weights, setWeights }) {
         <p>Care more about pay than openings? Move the sliders. The whole app updates.</p>
         <div className="readout mini" aria-live="polite">
           <Dial score={row.score} shown={shown} />
-          <h2>{verdict(row.score).word}, {row.year}</h2>
+          <h2>{verdict(row.score).word}, {yearLabel(row)}</h2>
         </div>
         {FACTORS.map((f) => (
           <label key={f.id}><span className="line">{f.name}<span>{total ? Math.round((weights[f.id] / total) * 100) : 0}%</span></span>

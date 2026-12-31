@@ -90,7 +90,7 @@ export function LineChart({ labels, series, format = String, label, domain, zone
                   <text className="value" key={labels[i]} x={x(i)} y={y(v) - 12} textAnchor="middle">{format(v)}</text>
                 ))}
                 {/* long series: name the high, the low and the latest point */}
-                {series.length === 1 && n > 12 && [...new Set([series[0].values.indexOf(Math.max(...all)), series[0].values.indexOf(Math.min(...all)), n - 1])].map((i) => (
+                {series.length === 1 && n > 12 && [...new Set([series[0].values.indexOf(Math.max(...all)), series[0].values.indexOf(Math.min(...all)), n - 1])].filter((i) => i === n - 1 || Math.abs(x(n - 1) - x(i)) > 40).map((i) => (
                   <text className="value" key={i} x={x(i)} y={y(series[0].values[i]) + (series[0].values[i] === Math.min(...all) ? 16 : -8)} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}>{format(series[0].values[i])}</text>
                 ))}
                 {labels.map((l, i) => (i % every === 0 || i === n - 1) && !(i !== n - 1 && n - 1 - i < every) && (

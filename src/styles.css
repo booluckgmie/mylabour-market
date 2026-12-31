@@ -88,7 +88,8 @@ button:active { transform: scale(.96); }
 .readout { text-align: center; }
 .readout > * + * { margin-top: var(--s1); }
 .readout.mini .dial { max-width: 240px; }
-.years { align-self: center; max-width: 100%; overflow-x: auto; }
+.years { align-self: center; width: 100%; max-width: 480px; gap: 0; }
+.years button { flex: 1; padding-inline: 0; }
 
 /* Charts */
 .chart-card { display: flex; flex-direction: column; min-width: 0; }
@@ -257,7 +258,7 @@ th:first-child, td:first-child { text-align: left; position: sticky; left: 0; ba
   .tabs button { padding-inline: 0; }
 }
 
-@media (max-width: 380px) { .nav button { font-size: var(--t-micro); } }
+@media (max-width: 380px) { .nav button, .years button { font-size: var(--t-micro); } }
 
 ::view-transition-old(root) { animation: fade-out .25s ease both; }
 ::view-transition-new(root) { animation: reveal .6s cubic-bezier(.4, 0, .2, 1) both; }

@@ -2,7 +2,7 @@
 
 Malaysia's job market as one score out of 100, built from Department of Statistics Malaysia (DOSM) data. React + Vite, no backend.
 
-- **Today:** the score for 2020-2025 over a city scene whose weather follows it.
+- **Today:** the score for 2020-2025, plus a 2026 estimate, over a city scene whose weather follows it.
 - **My pay:** compare your salary with the median nationally, in your industry and in your state.
 - **States:** a map and ranking of median pay and unemployment for 16 states and territories. Basemaps: Esri Streets (default), Esri Light Gray, OpenTopoMap and OSM Standard, none needing a key. OSM Standard needs the page to be served from a web server.
 - **Trends:** summary, pay, jobs, business confidence, the wage gap (simulated adverts) and an archive of the earlier prototype's figures.
@@ -35,9 +35,11 @@ No environment variables are needed. Each later push to `main` redeploys.
 | Openings | 20% | Private sector vacancies per unemployed person | 0 | 0.5 |
 | Business mood | 20% | DOSM business confidence, year average | -15 | +15 |
 
-| Year | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
-|---|---|---|---|---|---|---|
-| Score | 20 | 43 | 64 | 73 | 77 | 73 |
+| Year | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026* |
+|---|---|---|---|---|---|---|---|
+| Score | 20 | 43 | 64 | 73 | 77 | 73 | 74 |
+
+\*2026 is an estimate from January to September. DOSM has not published the 2026 annual wage survey, so the pay factor uses the formal sector median (June 2026, up 4.75% on a year earlier) against January to September inflation.
 
 The weights and anchor points are choices made for this app, not a DOSM standard. Edit them in `src/lib/score.js`.
 

@@ -12,7 +12,7 @@ export const FACTORS = [
     value: (i) => ((1 + i.wage_growth / 100) / (1 + i.inflation / 100) - 1) * 100,
     score: (v) => clamp(50 + v * 10),
     show: (v) => `${signed(v)}% after inflation`,
-    rule: 'Average wage growth minus price growth. -5% scores 0, 0% scores 50, +5% scores 100.',
+    rule: 'Average wage growth minus price growth. -5% scores 0, 0% scores 50, +5% scores 100. For 2026 the formal sector median stands in for the average wage until DOSM publishes the annual survey.',
   },
   {
     id: 'jobs', name: 'Jobs', weight: 25,
@@ -36,11 +36,17 @@ export const FACTORS = [
     value: (i, q) => avg(q.business_confidence[i.year]),
     score: (v) => clamp(50 + v * (50 / 15)),
     show: (v) => `${signed(v)} confidence`,
-    rule: 'DOSM business confidence, average of four quarters. -15 scores 0, 0 scores 50, +15 scores 100.',
+    rule: 'DOSM business confidence, average of the year\'s quarters. -15 scores 0, 0 scores 50, +15 scores 100.',
   },
 ];
 
 export const DEFAULT_WEIGHTS = Object.fromEntries(FACTORS.map((f) => [f.id, f.weight]));
+
+/** Annual inputs, plus the current year so far if there is one. */
+export const allInputs = (official) => (official.ytd ? [...official.inputs, official.ytd] : official.inputs);
+
+/** "2026*" marks an estimate. */
+export const yearLabel = (r) => `${r.year}${r.provisional ? '*' : ''}`;
 
 export function scoreYears(inputs, quarterly, weights = DEFAULT_WEIGHTS) {
   const total = FACTORS.reduce((s, f) => s + weights[f.id], 0) || 1;
@@ -50,7 +56,7 @@ export function scoreYears(inputs, quarterly, weights = DEFAULT_WEIGHTS) {
       return { ...f, value, points: f.score(value), label: f.show(value) };
     });
     const score = factors.reduce((s, f) => s + f.points * weights[f.id], 0) / total;
-    return { year: i.year, score: Math.round(score), factors, weakest: [...factors].sort((a, b) => a.points - b.points)[0].id };
+    return { year: i.year, provisional: Boolean(i.provisional), score: Math.round(score), factors, weakest: [...factors].sort((a, b) => a.points - b.points)[0].id };
   });
 }
 

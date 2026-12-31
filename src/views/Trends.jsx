@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Bars, ColumnChart, Dumbbell, LineChart, Numbers } from '../components/Charts.jsx';
 import { ZONES } from './Today.jsx';
-import { scoreYears } from '../lib/score.js';
+import { allInputs, scoreYears, yearLabel } from '../lib/score.js';
 import official from '../data/official.json';
 import quarterly from '../data/quarterly.json';
 import formal from '../data/formal.json';
@@ -11,7 +11,7 @@ const rm = (v) => `RM${Math.round(v).toLocaleString('en-MY')}`;
 const signed = (v, d = 1) => `${v > 0 ? '+' : ''}${v.toFixed(d)}`;
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 
-const scores = scoreYears(official.inputs, quarterly);
+const scores = scoreYears(allInputs(official), quarterly);
 const base = official.national.find((r) => r.year === 2021).mean;
 const years = official.inputs.map((i, n) => {
   const wage = official.national.find((r) => r.year === i.year);
@@ -34,17 +34,40 @@ const first = years[0];
 const last = years.at(-1);
 
 const YEARS = years.map((y) => String(y.year));
+const ytd = official.ytd;
+const SCORE_YEARS = scores.map(yearLabel);
+const mean = (a) => sum(a) / a.length;
+const QUARTERS = official.quarters.map((r) => {
+  const i = r.q - 1;
+  return {
+    ...r, label: `Q${r.q} ${r.year}`,
+    vacancies: quarterly.vacancies_k[r.year]?.[i],
+    created: quarterly.jobs_created_k[r.year]?.[i],
+    confidence: quarterly.business_confidence[r.year]?.[i],
+  };
+}).filter((r) => r.vacancies !== undefined);
+const latestQ = QUARTERS.at(-1);
+const THROUGH = ['March', 'June', 'September', 'December'][latestQ.q - 1];
+// Current year so far, in the same shape as the yearly rows. No annual wage yet.
+const soFar = ytd && {
+  ...ytd,
+  vacancies: mean(quarterly.vacancies_k[ytd.year]),
+  tightness: mean(quarterly.vacancies_k[ytd.year]) / ytd.unemployed_k,
+  confidence: mean(quarterly.business_confidence[ytd.year]),
+  score: scores.at(-1).score,
+};
+const withNow = soFar ? [...years, soFar] : years;
 const pick = (key) => years.map((y) => y[key]);
 const month = (d) => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
 
 /** A chart of one or more yearly series, with its numbers underneath. */
-function Yearly({ title, note, series, format, kind = 'line', ...rest }) {
+function Yearly({ title, note, series, format, kind = 'line', labels = YEARS, head = 'Year', ...rest }) {
   return (
     <Card title={title} note={note}>
       {kind === 'line'
-        ? <LineChart label={title} labels={YEARS} series={series} format={format} {...rest} />
-        : <ColumnChart label={title} labels={YEARS} values={series[0].values} format={format} />}
-      <Numbers head="Year" labels={YEARS} series={series} format={format} />
+        ? <LineChart label={title} labels={labels} series={series} format={format} {...rest} />
+        : <ColumnChart label={title} labels={labels} values={series[0].values} format={format} {...rest} />}
+      <Numbers head={head} labels={labels} series={series} format={format} />
     </Card>
   );
 }
@@ -79,19 +102,20 @@ function Summary() {
     `${best.name} had the fastest median pay growth of any industry in ${last.year}, ${signed(best.growth)}%.`,
     `The weakest part of the ${last.year} score is ${lowest.name.toLowerCase()} (${Math.round(lowest.points)}/100).`,
   ];
+  if (soFar) notes.unshift(`January to ${THROUGH} ${ytd.year}: unemployment ${latestQ.u_rate}%, ${Math.round(soFar.tightness * 100)} openings per 100 jobless, business confidence ${signed(soFar.confidence)}. Estimated score ${soFar.score}.`);
   return (
     <>
       <Card title="What stands out">
         <ul className="list">{notes.map((n) => <li key={n}><p>{n}</p></li>)}</ul>
       </Card>
-      <Yearly title="Job market score" note="Out of 100." series={[{ name: 'Score', values: pick('score') }]} domain={[0, 100]} zones={ZONES} />
+      <Yearly title="Job market score" note="Out of 100. * is an estimate." labels={SCORE_YEARS} series={[{ name: 'Score', values: scores.map((r) => r.score) }]} domain={[0, 100]} zones={ZONES} />
       <Card title="What moved the score" note="Points out of 100. A darker cell is stronger.">
         <div className="scroll">
           <table className="heat">
-            <thead><tr><th scope="col">Factor</th>{YEARS.map((y) => <th key={y} scope="col">{y}</th>)}</tr></thead>
+            <thead><tr><th scope="col">Factor</th>{SCORE_YEARS.map((y) => <th key={y} scope="col">{y}</th>)}</tr></thead>
             <tbody>
-              {last.factors.map((f, n) => (
-                <tr key={f.id}><td>{f.name}</td>{years.map((y) => <td key={y.year} style={{ '--heat': y.factors[n].points / 100 }}>{Math.round(y.factors[n].points)}</td>)}</tr>
+              {scores.at(-1).factors.map((f, n) => (
+                <tr key={f.id}><td>{f.name}</td>{scores.map((y) => <td key={y.year} style={{ '--heat': y.factors[n].points / 100 }}>{Math.round(y.factors[n].points)}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -100,7 +124,7 @@ function Summary() {
       <Card title="Every year side by side" wide>
         <Table
           head={['Year', 'Score', 'Salary index', 'Median pay', 'Mean pay', 'Inflation', 'Unemployed', 'Openings per 100 jobless', 'Confidence']}
-          rows={[...years].reverse().map((y) => [y.year, y.score, y.index.toFixed(1), rm(y.median), rm(y.mean), `${signed(y.inflation)}%`, `${y.u_rate}%`, Math.round(y.tightness * 100), signed(y.confidence)])}
+          rows={[...withNow].reverse().map((y) => [yearLabel(y), y.score, y.index?.toFixed(1) ?? 'Not out', y.median ? rm(y.median) : 'Not out', y.mean ? rm(y.mean) : 'Not out', `${signed(y.inflation)}%`, `${y.u_rate}%`, Math.round(y.tightness * 100), signed(y.confidence)])}
         />
       </Card>
     </>
@@ -111,7 +135,7 @@ function Pay() {
   return (
     <>
       <Yearly title="Salary index" note="Mean monthly wage, 2021 = 100. DOSM, citizen employees." series={[{ name: 'Salary index', values: pick('index') }]} format={(v) => v.toFixed(1)} refLine={{ value: 100, label: '2021 = 100' }} />
-      <Yearly title="Is pay beating prices?" note="When the solid line is above the dashed line, pay buys more than the year before." series={[{ name: 'Wage growth', values: pick('wage_growth') }, { name: 'Inflation', values: pick('inflation') }]} format={(v) => `${signed(v)}%`} refLine={{ value: 0, label: '0%' }} />
+      <Yearly title="Is pay beating prices?" note={`When the solid line is above the dashed line, pay buys more than the year before.${ytd ? ` ${ytd.year} annual survey is not out; formal sector median pay rose ${signed(ytd.wage_growth)}% to ${ytd.wage_period}, prices ${signed(ytd.inflation)}%.` : ''}`} series={[{ name: 'Wage growth', values: pick('wage_growth') }, { name: 'Inflation', values: pick('inflation') }]} format={(v) => `${signed(v)}%`} refLine={{ value: 0, label: '0%' }} />
       <Yearly title="Gap between industries" note="Highest industry median divided by the lowest. Lower is more equal." series={[{ name: 'Times', values: pick('gapRatio') }]} format={(v) => `${v.toFixed(2)}×`} />
       <Card title={`Median pay by sector, ${last.year}`} note="Industry and job type detail is under My pay.">
         <Bars items={[...official.sectors].sort((a, b) => b.years.at(-1).median - a.years.at(-1).median).map((x) => ({ key: x.code, label: x.name, value: x.years.at(-1).median, text: rm(x.years.at(-1).median) }))} />
@@ -148,25 +172,32 @@ function Jobs({ lfs }) {
       )}
     </Card>
   );
+  const labels = QUARTERS.map((r) => r.label);
+  const quarter = (title, key, format, note, kind, values = QUARTERS.map((r) => r[key])) => (
+    <Yearly
+      title={title} kind={kind} head="Quarter" format={format} labels={labels} series={[{ name: title, values }]}
+      note={`${note} ${labels[0]} to ${latestQ.label}.`} {...(kind === 'column' ? { showEvery: 4 } : {})}
+    />
+  );
   return (
     <>
       {monthly('Unemployment, monthly', 'u_rate', now && `Now ${now.u_rate}%: ${Math.round(now.lf_unemployed)}k people, ${month(now.date)}, fetched live.`)}
       {monthly('Participation, monthly', 'p_rate', now && `Now ${now.p_rate}% of adults working or looking; ${(now.lf_employed / 1000).toFixed(2)}M employed.`)}
-      <Yearly title="Openings per unemployed person" note="Higher means employers compete harder for workers." series={[{ name: 'Ratio', values: pick('tightness') }]} format={(v) => v.toFixed(2)} />
-      <Yearly kind="column" title="Vacancies" note="Average open positions, thousands." series={[{ name: 'Vacancies', values: pick('vacancies') }]} format={(v) => `${v.toFixed(0)}k`} />
-      <Yearly kind="column" title="Jobs created" note="New private sector positions in the year, thousands." series={[{ name: 'Jobs created', values: pick('created') }]} format={(v) => `${v.toFixed(0)}k`} />
-      <Yearly title="Employed people" note="Millions." series={[{ name: 'Employed', values: years.map((y) => y.employed_k / 1000) }]} format={(v) => `${v.toFixed(2)}M`} />
+      {quarter('Openings per unemployed person', 'tightness', (v) => v.toFixed(2), 'Higher means employers compete harder for workers.', 'line', QUARTERS.map((r) => r.vacancies / r.unemployed_k))}
+      {quarter('Vacancies', 'vacancies', (v) => `${v.toFixed(0)}k`, 'Open private sector positions, thousands.', 'column')}
+      {quarter('Jobs created', 'created', (v) => `${v.toFixed(1)}k`, 'New private sector positions each quarter, thousands.', 'column')}
+      {quarter('Employed people', 'employed', (v) => `${v.toFixed(2)}M`, 'Millions, quarterly survey.', 'line', QUARTERS.map((r) => r.employed_k / 1000))}
     </>
   );
 }
 
 function Business() {
-  const labels = years.flatMap((y) => [1, 2, 3, 4].map((q) => `Q${q} ${y.year}`));
-  const values = years.flatMap((y) => quarterly.business_confidence[y.year]);
+  const labels = QUARTERS.map((r) => r.label);
+  const values = QUARTERS.map((r) => r.confidence);
   return (
     <>
-      <Yearly kind="column" title="Business confidence by year" note="Bars above the line: more firms optimistic than pessimistic." series={[{ name: 'Confidence', values: pick('confidence') }]} format={(v) => signed(v)} />
-      <Card title="Quarter by quarter" note={`Latest release, ${quarterly.latest_confidence.period}: ${signed(quarterly.latest_confidence.value)}. Touch a bar for its value.`}>
+      <Yearly kind="column" title="Business confidence by year" note={`Bars above the line: more firms optimistic than pessimistic. * is ${latestQ.year} to ${ytd?.through}.`} labels={withNow.map(yearLabel)} series={[{ name: 'Confidence', values: withNow.map((y) => y.confidence) }]} format={(v) => signed(v)} />
+      <Card title="Quarter by quarter" note={`${labels[0]} to ${latestQ.label}. Outlook for ${quarterly.latest_confidence.period}: ${signed(quarterly.latest_confidence.value)}. Touch a bar for its value.`}>
         <ColumnChart label="Business confidence by quarter" labels={labels} values={values} format={(v) => signed(v)} showEvery={4} />
         <Numbers head="Quarter" labels={labels} series={[{ name: 'Confidence', values }]} format={(v) => signed(v)} />
       </Card>

@@ -1,4 +1,261 @@
 {
+ "quarters": [
+  {
+   "year": 2020,
+   "q": 1,
+   "u_rate": 3.5,
+   "unemployed_k": 546.6,
+   "employed_k": 15243.5,
+   "p_rate": 68.8,
+   "inflation": 0.91
+  },
+  {
+   "year": 2020,
+   "q": 2,
+   "u_rate": 5.1,
+   "unemployed_k": 791.8,
+   "employed_k": 14883.7,
+   "p_rate": 68.1,
+   "inflation": -2.56
+  },
+  {
+   "year": 2020,
+   "q": 3,
+   "u_rate": 4.7,
+   "unemployed_k": 745,
+   "employed_k": 15095.6,
+   "p_rate": 68.4,
+   "inflation": -1.37
+  },
+  {
+   "year": 2020,
+   "q": 4,
+   "u_rate": 4.8,
+   "unemployed_k": 760.7,
+   "employed_k": 15161.6,
+   "p_rate": 68.5,
+   "inflation": -1.53
+  },
+  {
+   "year": 2021,
+   "q": 1,
+   "u_rate": 4.8,
+   "unemployed_k": 771.8,
+   "employed_k": 15236.5,
+   "p_rate": 68.6,
+   "inflation": 0.49
+  },
+  {
+   "year": 2021,
+   "q": 2,
+   "u_rate": 4.8,
+   "unemployed_k": 764.9,
+   "employed_k": 15207.3,
+   "p_rate": 68.3,
+   "inflation": 4.17
+  },
+  {
+   "year": 2021,
+   "q": 3,
+   "u_rate": 4.7,
+   "unemployed_k": 746.2,
+   "employed_k": 15274.8,
+   "p_rate": 68.3,
+   "inflation": 2.14
+  },
+  {
+   "year": 2021,
+   "q": 4,
+   "u_rate": 4.3,
+   "unemployed_k": 694.4,
+   "employed_k": 15440.7,
+   "p_rate": 68.7,
+   "inflation": 3.16
+  },
+  {
+   "year": 2022,
+   "q": 1,
+   "u_rate": 4.1,
+   "unemployed_k": 671.2,
+   "employed_k": 15574.9,
+   "p_rate": 69,
+   "inflation": 2.23
+  },
+  {
+   "year": 2022,
+   "q": 2,
+   "u_rate": 3.9,
+   "unemployed_k": 642,
+   "employed_k": 15701.2,
+   "p_rate": 69.2,
+   "inflation": 2.84
+  },
+  {
+   "year": 2022,
+   "q": 3,
+   "u_rate": 3.7,
+   "unemployed_k": 611.8,
+   "employed_k": 15831.1,
+   "p_rate": 69.4,
+   "inflation": 4.51
+  },
+  {
+   "year": 2022,
+   "q": 4,
+   "u_rate": 3.6,
+   "unemployed_k": 600.5,
+   "employed_k": 15941.7,
+   "p_rate": 69.5,
+   "inflation": 3.92
+  },
+  {
+   "year": 2023,
+   "q": 1,
+   "u_rate": 3.5,
+   "unemployed_k": 586.9,
+   "employed_k": 16062,
+   "p_rate": 69.8,
+   "inflation": 3.59
+  },
+  {
+   "year": 2023,
+   "q": 2,
+   "u_rate": 3.5,
+   "unemployed_k": 581.4,
+   "employed_k": 16146.1,
+   "p_rate": 70,
+   "inflation": 2.82
+  },
+  {
+   "year": 2023,
+   "q": 3,
+   "u_rate": 3.4,
+   "unemployed_k": 573.1,
+   "employed_k": 16250.9,
+   "p_rate": 70.1,
+   "inflation": 1.98
+  },
+  {
+   "year": 2023,
+   "q": 4,
+   "u_rate": 3.3,
+   "unemployed_k": 565,
+   "employed_k": 16346.7,
+   "p_rate": 70.1,
+   "inflation": 1.6
+  },
+  {
+   "year": 2024,
+   "q": 1,
+   "u_rate": 3.3,
+   "unemployed_k": 551.6,
+   "employed_k": 16258.5,
+   "p_rate": 70.5,
+   "inflation": 1.67
+  },
+  {
+   "year": 2024,
+   "q": 2,
+   "u_rate": 3.2,
+   "unemployed_k": 548.3,
+   "employed_k": 16408.2,
+   "p_rate": 70.6,
+   "inflation": 1.95
+  },
+  {
+   "year": 2024,
+   "q": 3,
+   "u_rate": 3.2,
+   "unemployed_k": 542.2,
+   "employed_k": 16503.4,
+   "p_rate": 70.6,
+   "inflation": 1.91
+  },
+  {
+   "year": 2024,
+   "q": 4,
+   "u_rate": 3.1,
+   "unemployed_k": 530.6,
+   "employed_k": 16530.7,
+   "p_rate": 70.7,
+   "inflation": 1.81
+  },
+  {
+   "year": 2025,
+   "q": 1,
+   "u_rate": 3.1,
+   "unemployed_k": 522.5,
+   "employed_k": 16564.1,
+   "p_rate": 70.8,
+   "inflation": 1.54
+  },
+  {
+   "year": 2025,
+   "q": 2,
+   "u_rate": 3,
+   "unemployed_k": 517.8,
+   "employed_k": 16586.9,
+   "p_rate": 70.8,
+   "inflation": 1.26
+  },
+  {
+   "year": 2025,
+   "q": 3,
+   "u_rate": 3,
+   "unemployed_k": 513.6,
+   "employed_k": 16622.8,
+   "p_rate": 70.9,
+   "inflation": 1.33
+  },
+  {
+   "year": 2025,
+   "q": 4,
+   "u_rate": 3,
+   "unemployed_k": 508.3,
+   "employed_k": 16677.1,
+   "p_rate": 70.9,
+   "inflation": 1.4
+  },
+  {
+   "year": 2026,
+   "q": 1,
+   "u_rate": 2.9,
+   "unemployed_k": 506.5,
+   "employed_k": 16725.6,
+   "p_rate": 70.9,
+   "inflation": 1.57
+  },
+  {
+   "year": 2026,
+   "q": 2,
+   "u_rate": 3,
+   "unemployed_k": 509.7,
+   "employed_k": 16766.1,
+   "p_rate": 70.9,
+   "inflation": 1.96
+  },
+  {
+   "year": 2026,
+   "q": 3,
+   "u_rate": 3,
+   "unemployed_k": 513.7,
+   "employed_k": 16820,
+   "p_rate": 71,
+   "inflation": 1.83
+  }
+ ],
+ "ytd": {
+  "year": 2026,
+  "provisional": true,
+  "through": "Q3",
+  "wage_period": "June 2026",
+  "wage_growth": 4.75,
+  "inflation": 1.79,
+  "u_rate": 2.97,
+  "unemployed_k": 509.97,
+  "employed_k": 16770.57,
+  "p_rate": 70.93
+ },
  "sectors": [
   {
    "code": "mining",

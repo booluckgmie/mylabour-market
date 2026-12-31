@@ -1,13 +1,13 @@
 // Refreshes src/data/official.json from api.data.gov.my (DOSM).
 // Usage: npm run data   (behind a proxy: NODE_USE_ENV_PROXY=1 npm run data)
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
-const get = async (id, tries = 4) => {
-  const res = await fetch(`https://api.data.gov.my/data-catalogue?id=${id}&limit=10000`);
+const get = async (id, query = '', tries = 4) => {
+  const res = await fetch(`https://api.data.gov.my/data-catalogue?id=${id}&limit=10000${query}`);
   if (res.ok) return res.json();
   if (tries > 1) {
     await new Promise((r) => setTimeout(r, 20000));
-    return get(id, tries - 1);
+    return get(id, query, tries - 1);
   }
   throw new Error(`${id}: HTTP ${res.status}`);
 };
@@ -72,7 +72,42 @@ const sectorSeries = Object.entries(SECTORS).map(([code, name]) => ({
   years: sectors.filter((r) => r.sector === code).sort((a, b) => year(a) - year(b)).map((r) => ({ year: year(r), ...pick(r) })),
 }));
 
+// Quarterly series up to the newest published quarter.
+const avg = (a) => +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(2);
+const cpiMonthly = await get('cpi_headline', '&filter=overall@division');
+const cpiQuarter = (y, q) => {
+  const m = cpiMonthly.filter((r) => year(r) === y && Math.ceil(+r.date.slice(5, 7) / 3) === q);
+  return m.reduce((s, r) => s + r.index, 0) / m.length;
+};
+const quarters = (await get('lfs_qtr')).filter((r) => year(r) >= FROM).sort((a, b) => a.date.localeCompare(b.date)).map((r) => {
+  const y = year(r);
+  const q = Math.ceil(+r.date.slice(5, 7) / 3);
+  return {
+    year: y, q, u_rate: r.u_rate, unemployed_k: r.lf_unemployed, employed_k: r.lf_employed, p_rate: r.p_rate,
+    inflation: +((cpiQuarter(y, q) / cpiQuarter(y - 1, q) - 1) * 100).toFixed(2),
+  };
+});
+
+// The year after the last annual wage survey: averages of the quarters so far.
+// Wage growth is an estimate from the formal sector median (formal.json).
+const formal = JSON.parse(await readFile(new URL('../src/data/formal.json', import.meta.url)));
+const current = quarters.filter((r) => r.year === latest + 1);
+const ytd = current.length ? {
+  year: latest + 1,
+  provisional: true,
+  through: `Q${current.at(-1).q}`,
+  wage_period: formal.period,
+  wage_growth: +((formal.median / formal.median_year_ago - 1) * 100).toFixed(2),
+  inflation: avg(current.map((r) => r.inflation)),
+  u_rate: avg(current.map((r) => r.u_rate)),
+  unemployed_k: avg(current.map((r) => r.unemployed_k)),
+  employed_k: avg(current.map((r) => r.employed_k)),
+  p_rate: avg(current.map((r) => r.p_rate)),
+} : null;
+
 const out = {
+  quarters,
+  ytd,
   sectors: sectorSeries,
   inputs,
   wage_year: latest,
