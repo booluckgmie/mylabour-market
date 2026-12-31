@@ -1,4 +1,4 @@
-import Tank from '../components/Tank.jsx';
+import { Dial } from '../components/Charts.jsx';
 import { useCountUp } from '../hooks/useCountUp.js';
 import { FACTORS, DEFAULT_WEIGHTS, verdict } from '../lib/score.js';
 import quarterly from '../data/quarterly.json';
@@ -7,16 +7,13 @@ export default function How({ row, weights, setWeights }) {
   const total = Object.values(weights).reduce((a, b) => a + b, 0);
   const shown = useCountUp(row.score, 300);
   return (
-    <div className="wrap page split">
-      <section className="glass sticky">
+    <div className="screen halves">
+      <section className="glass">
         <h1>Make your own score</h1>
         <p>Care more about pay than openings? Move the sliders. The whole app updates.</p>
-        <div className="compare">
-          <div aria-live="polite">
-            <p className="display">{shown}</p>
-            <h2>{verdict(row.score).word}, {row.year}</h2>
-          </div>
-          <Tank level={row.score} label="Score with your weights" />
+        <div className="readout mini" aria-live="polite">
+          <Dial score={row.score} shown={shown} />
+          <h2>{verdict(row.score).word}, {row.year}</h2>
         </div>
         {FACTORS.map((f) => (
           <label key={f.id}><span className="line">{f.name}<span>{total ? Math.round((weights[f.id] / total) * 100) : 0}%</span></span>

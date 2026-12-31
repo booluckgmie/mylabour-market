@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const STEPS = [
   { view: 'today', target: 'score', title: 'One number to start', text: 'This score out of 100 says how good the job market is. Higher is better. The sky matches it: sun, clouds or rain.' },
-  { view: 'today', target: 'years', title: 'Travel through time', text: 'Tap a year and watch the weather, the city lights and the tank change.' },
+  { view: 'today', target: 'years', title: 'Travel through time', text: 'Tap a year and watch the dial, the weather and the city lights change.' },
   { view: 'today', target: 'factors', title: 'What is behind it', text: 'Four things make up the score. The orange one is holding it back the most.' },
   { view: 'pay', target: 'nav', title: 'Your pay and the full picture', text: 'Compare your salary under "My pay". All the trends and analysis are under "Trends".' },
 ];
@@ -26,8 +26,8 @@ export default function Tutorial({ step, setStep, goTo }) {
       next.current?.focus({ preventScroll: true });
     }, 450);
     window.addEventListener('resize', measure);
-    window.addEventListener('scroll', measure, { passive: true });
-    return () => { clearTimeout(timer); window.removeEventListener('resize', measure); window.removeEventListener('scroll', measure); };
+    window.addEventListener('scroll', measure, true);
+    return () => { clearTimeout(timer); window.removeEventListener('resize', measure); window.removeEventListener('scroll', measure, true); };
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

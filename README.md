@@ -73,10 +73,9 @@ mylabour-market/
     ├── App.jsx             views, navigation, theme, tour
     ├── styles.css          tokens, layout, motion
     ├── components/
-    │   ├── Columns.jsx
+    │   ├── Charts.jsx   lines, columns, bars, dumbbell and dial
     │   ├── Scene.jsx
     │   ├── StateMap.jsx    Leaflet map and layer switcher
-    │   ├── Tank.jsx
     │   └── Tutorial.jsx
     ├── views/
     │   ├── Today.jsx

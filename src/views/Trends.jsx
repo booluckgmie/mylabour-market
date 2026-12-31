@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Columns from '../components/Columns.jsx';
-import { Level } from '../components/Tank.jsx';
+import { Bars, ColumnChart, Dumbbell, LineChart, Numbers } from '../components/Charts.jsx';
+import { ZONES } from './Today.jsx';
 import { scoreYears } from '../lib/score.js';
 import official from '../data/official.json';
 import quarterly from '../data/quarterly.json';
@@ -33,7 +33,21 @@ const years = official.inputs.map((i, n) => {
 const first = years[0];
 const last = years.at(-1);
 
-const cols = (key, show) => years.map((y) => ({ label: String(y.year), value: y[key], text: show(y[key]) }));
+const YEARS = years.map((y) => String(y.year));
+const pick = (key) => years.map((y) => y[key]);
+const month = (d) => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
+
+/** A chart of one or more yearly series, with its numbers underneath. */
+function Yearly({ title, note, series, format, kind = 'line', ...rest }) {
+  return (
+    <Card title={title} note={note}>
+      {kind === 'line'
+        ? <LineChart label={title} labels={YEARS} series={series} format={format} {...rest} />
+        : <ColumnChart label={title} labels={YEARS} values={series[0].values} format={format} />}
+      <Numbers head="Year" labels={YEARS} series={series} format={format} />
+    </Card>
+  );
+}
 
 function Table({ head, rows }) {
   return (
@@ -46,8 +60,8 @@ function Table({ head, rows }) {
   );
 }
 
-const Card = ({ title, note, children }) => (
-  <section className="glass">
+const Card = ({ title, note, wide, children }) => (
+  <section className={`glass chart-card${wide ? ' wide' : ''}`}>
     <h2>{title}</h2>
     {note && <p className="micro">{note}</p>}
     {children}
@@ -70,16 +84,23 @@ function Summary() {
       <Card title="What stands out">
         <ul className="list">{notes.map((n) => <li key={n}><p>{n}</p></li>)}</ul>
       </Card>
-      <Card title="Every year side by side">
+      <Yearly title="Job market score" note="Out of 100." series={[{ name: 'Score', values: pick('score') }]} domain={[0, 100]} zones={ZONES} />
+      <Card title="What moved the score" note="Points out of 100. A darker cell is stronger.">
+        <div className="scroll">
+          <table className="heat">
+            <thead><tr><th scope="col">Factor</th>{YEARS.map((y) => <th key={y} scope="col">{y}</th>)}</tr></thead>
+            <tbody>
+              {last.factors.map((f, n) => (
+                <tr key={f.id}><td>{f.name}</td>{years.map((y) => <td key={y.year} style={{ '--heat': y.factors[n].points / 100 }}>{Math.round(y.factors[n].points)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Card title="Every year side by side" wide>
         <Table
           head={['Year', 'Score', 'Salary index', 'Median pay', 'Mean pay', 'Inflation', 'Unemployed', 'Openings per 100 jobless', 'Confidence']}
           rows={[...years].reverse().map((y) => [y.year, y.score, y.index.toFixed(1), rm(y.median), rm(y.mean), `${signed(y.inflation)}%`, `${y.u_rate}%`, Math.round(y.tightness * 100), signed(y.confidence)])}
-        />
-      </Card>
-      <Card title="What moved the score" note="Points out of 100 for each factor.">
-        <Table
-          head={['Factor', ...years.map((y) => String(y.year)), 'Change']}
-          rows={last.factors.map((f, n) => [f.name, ...years.map((y) => Math.round(y.factors[n].points)), signed(f.points - first.factors[n].points, 0)])}
         />
       </Card>
     </>
@@ -89,23 +110,14 @@ function Summary() {
 function Pay() {
   return (
     <>
-      <Card title="Salary index" note="Mean monthly wage, 2021 = 100. DOSM, citizen employees.">
-        <Columns label="Salary index by year" items={cols('index', (v) => v.toFixed(1))} />
+      <Yearly title="Salary index" note="Mean monthly wage, 2021 = 100. DOSM, citizen employees." series={[{ name: 'Salary index', values: pick('index') }]} format={(v) => v.toFixed(1)} refLine={{ value: 100, label: '2021 = 100' }} />
+      <Yearly title="Is pay beating prices?" note="When the solid line is above the dashed line, pay buys more than the year before." series={[{ name: 'Wage growth', values: pick('wage_growth') }, { name: 'Inflation', values: pick('inflation') }]} format={(v) => `${signed(v)}%`} refLine={{ value: 0, label: '0%' }} />
+      <Yearly title="Gap between industries" note="Highest industry median divided by the lowest. Lower is more equal." series={[{ name: 'Times', values: pick('gapRatio') }]} format={(v) => `${v.toFixed(2)}×`} />
+      <Card title={`Median pay by sector, ${last.year}`} note="Industry and job type detail is under My pay.">
+        <Bars items={[...official.sectors].sort((a, b) => b.years.at(-1).median - a.years.at(-1).median).map((x) => ({ key: x.code, label: x.name, value: x.years.at(-1).median, text: rm(x.years.at(-1).median) }))} />
+        <Numbers head="Year" labels={YEARS} series={official.sectors.map((x) => ({ name: x.name, values: x.years.map((y) => y.median) }))} format={rm} />
       </Card>
-      <Card title="Pay growth after inflation">
-        <Columns label="Real wage growth by year" items={cols('real', (v) => `${signed(v)}%`)} />
-        <Table head={['Year', 'Wage growth', 'Inflation']} rows={years.map((y) => [y.year, `${signed(y.wage_growth)}%`, `${signed(y.inflation)}%`])} />
-      </Card>
-      <Card title="Wage inequality between industries" note="Highest industry median divided by the lowest.">
-        <Columns label="Industry pay ratio by year" items={cols('gapRatio', (v) => `${v.toFixed(2)}×`)} />
-      </Card>
-      <Card title="Median pay by broad sector" note="Industry and job type detail for the latest year is under My pay.">
-        <Table
-          head={['Sector', ...years.map((y) => String(y.year))]}
-          rows={official.sectors.map((s) => [s.name, ...s.years.map((y) => rm(y.median))])}
-        />
-      </Card>
-      <Card title={`Formal sector, ${formal.period}`} note="A different DOSM series from the survey above, so do not compare the two.">
+      <Card title={`Formal sector, ${formal.period}`} note="A different DOSM series from the survey figures, so do not compare the two.">
         <div className="stats">
           <p><strong>{rm(formal.median)}</strong>median ({rm(formal.median_year_ago)} a year earlier)</p>
           <p><strong>{formal.employees_m} million</strong>Malaysian formal employees</p>
@@ -113,63 +125,50 @@ function Pay() {
           <p><strong>{rm(formal.p10)}</strong>bottom tenth earn this or less</p>
           <p><strong>{rm(formal.p90)}</strong>top tenth earn this or more</p>
         </div>
-        <Table head={['State', 'Formal median']} rows={[...formal.states_top, ...formal.states_bottom].map((s) => [s.state, rm(s.median)])} />
-        <p className="micro">Three highest and three lowest states. <a href={formal.source} target="_blank" rel="noreferrer">DOSM release</a></p>
+        <p className="micro"><a href={formal.source} target="_blank" rel="noreferrer">DOSM release</a></p>
+      </Card>
+      <Card title="Formal pay by state" note={`Three highest and three lowest medians, ${formal.period}.`}>
+        <Bars items={[...formal.states_top, ...formal.states_bottom].map((x) => ({ label: x.state, value: x.median, text: rm(x.median) }))} />
       </Card>
     </>
   );
 }
 
 function Jobs({ lfs }) {
-  const last36 = lfs.rows;
-  const now = last36.at(-1);
-  const month = (d) => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
+  const months = lfs.rows;
+  const now = months.at(-1);
+  const monthly = (title, key, note) => (
+    <Card title={title} note={now ? note : undefined}>
+      {!now && <p>{lfs.status === 'loading' ? 'Loading…' : 'The live feed at api.data.gov.my is not answering. Yearly figures are in the other charts.'}</p>}
+      {now && (
+        <>
+          <LineChart label={title} labels={months.map((r) => month(r.date))} series={[{ name: title, values: months.map((r) => r[key]) }]} format={(v) => `${v.toFixed(1)}%`} />
+          <Numbers head="Month" labels={months.map((r) => month(r.date))} series={[{ name: title, values: months.map((r) => r[key]) }]} format={(v) => `${v}%`} />
+        </>
+      )}
+    </Card>
+  );
   return (
     <>
-      <Card title="Latest monthly survey" note={now ? `Labour Force Survey, ${month(now.date)}, fetched live.` : undefined}>
-        {!now && <p>{lfs.status === 'loading' ? 'Loading…' : 'The live feed at api.data.gov.my is not answering. Yearly figures are below.'}</p>}
-        {now && (
-          <>
-            <div className="stats">
-              <p><strong>{now.u_rate}%</strong>unemployment</p>
-              <p><strong>{now.p_rate}%</strong>participation</p>
-              <p><strong>{(now.lf_employed / 1000).toFixed(2)}M</strong>employed</p>
-              <p><strong>{Math.round(now.lf_unemployed)}k</strong>unemployed</p>
-            </div>
-            <p className="micro">Unemployment rate, {month(last36[0].date)} to {month(now.date)}. Bars start at 2.5%.</p>
-            <Columns dense floor={2.5} label="Monthly unemployment rate" items={last36.map((r) => ({ label: month(r.date), value: r.u_rate, text: `${r.u_rate}%` }))} />
-            <p className="micro">Participation rate, same months. Bars start at 69%.</p>
-            <Columns dense floor={69} label="Monthly participation rate" items={last36.map((r) => ({ label: month(r.date), value: r.p_rate, text: `${r.p_rate}%` }))} />
-          </>
-        )}
-      </Card>
-      <Card title="Market tightness" note="Private sector vacancies per unemployed person. Higher means employers compete harder for workers.">
-        <Columns label="Tightness ratio by year" items={cols('tightness', (v) => v.toFixed(2))} />
-      </Card>
-      <Card title="Vacancies" note="Average open positions, thousands.">
-        <Columns label="Vacancies by year" items={cols('vacancies', (v) => `${v.toFixed(0)}k`)} />
-      </Card>
-      <Card title="Jobs created" note="New private sector positions in the year, thousands.">
-        <Columns label="Jobs created by year" items={cols('created', (v) => `${v.toFixed(0)}k`)} />
-      </Card>
-      <Card title="Employment">
-        <Columns label="Employed people by year, millions" items={years.map((y) => ({ label: String(y.year), value: y.employed_k / 1000, text: `${(y.employed_k / 1000).toFixed(2)}M` }))} />
-        <Table head={['Year', 'Unemployment', 'Participation', 'Unemployed']} rows={years.map((y) => [y.year, `${y.u_rate}%`, `${y.p_rate}%`, `${Math.round(y.unemployed_k)}k`])} />
-      </Card>
+      {monthly('Unemployment, monthly', 'u_rate', now && `Now ${now.u_rate}%: ${Math.round(now.lf_unemployed)}k people, ${month(now.date)}, fetched live.`)}
+      {monthly('Participation, monthly', 'p_rate', now && `Now ${now.p_rate}% of adults working or looking; ${(now.lf_employed / 1000).toFixed(2)}M employed.`)}
+      <Yearly title="Openings per unemployed person" note="Higher means employers compete harder for workers." series={[{ name: 'Ratio', values: pick('tightness') }]} format={(v) => v.toFixed(2)} />
+      <Yearly kind="column" title="Vacancies" note="Average open positions, thousands." series={[{ name: 'Vacancies', values: pick('vacancies') }]} format={(v) => `${v.toFixed(0)}k`} />
+      <Yearly kind="column" title="Jobs created" note="New private sector positions in the year, thousands." series={[{ name: 'Jobs created', values: pick('created') }]} format={(v) => `${v.toFixed(0)}k`} />
+      <Yearly title="Employed people" note="Millions." series={[{ name: 'Employed', values: years.map((y) => y.employed_k / 1000) }]} format={(v) => `${v.toFixed(2)}M`} />
     </>
   );
 }
 
 function Business() {
-  const quarters = years.flatMap((y) => quarterly.business_confidence[y.year].map((v, q) => ({ label: `Q${q + 1} ${y.year}`, value: v, text: signed(v) })));
+  const labels = years.flatMap((y) => [1, 2, 3, 4].map((q) => `Q${q} ${y.year}`));
+  const values = years.flatMap((y) => quarterly.business_confidence[y.year]);
   return (
     <>
-      <Card title="Business confidence by year" note="DOSM confidence indicator. Above 0 means more firms are optimistic than pessimistic.">
-        <Columns label="Business confidence by year" items={cols('confidence', (v) => signed(v))} />
-      </Card>
-      <Card title="Quarter by quarter" note={`${quarters[0].label} to ${quarters.at(-1).label}. Latest release, ${quarterly.latest_confidence.period}: ${signed(quarterly.latest_confidence.value)}.`}>
-        <Columns dense label="Business confidence by quarter" items={quarters} />
-        <Table head={['Year', 'Q1', 'Q2', 'Q3', 'Q4']} rows={years.map((y) => [y.year, ...quarterly.business_confidence[y.year].map((v) => signed(v))])} />
+      <Yearly kind="column" title="Business confidence by year" note="Bars above the line: more firms optimistic than pessimistic." series={[{ name: 'Confidence', values: pick('confidence') }]} format={(v) => signed(v)} />
+      <Card title="Quarter by quarter" note={`Latest release, ${quarterly.latest_confidence.period}: ${signed(quarterly.latest_confidence.value)}. Touch a bar for its value.`}>
+        <ColumnChart label="Business confidence by quarter" labels={labels} values={values} format={(v) => signed(v)} showEvery={4} />
+        <Numbers head="Quarter" labels={labels} series={[{ name: 'Confidence', values }]} format={(v) => signed(v)} />
       </Card>
       <Card title="Consumer confidence">
         <p>DOSM does not appear to publish a consumer index. The earlier prototype's figures are in the Archive tab.</p>
@@ -186,24 +185,15 @@ function Gap() {
     const actual = official.industry.find((i) => i.code === SECTION[r.occupation])?.median ?? official.services_median;
     return { ...r, actual, pct: (r.advertised_median_myr / actual - 1) * 100 };
   }).sort((a, b) => b.pct - a.pct);
-  const max = Math.max(...rows.map((r) => r.advertised_median_myr));
   return (
-    <>
-      <Card title="Advertised pay against actual pay">
-        <p className="warn">The advertised salaries and posting counts are simulated. Use this to see how the comparison would work, not as evidence.</p>
-        <ul className="list">
-          {rows.map((r) => (
-            <li key={r.occupation}>
-              <div className="line"><strong>{r.occupation}</strong><span>{signed(r.pct)}% · {r.pct > 15 ? 'Ads above actual' : r.pct < -10 ? 'Ads below actual' : 'Close'}</span></div>
-              <Level level={(r.advertised_median_myr / max) * 100} />
-              <Level level={(r.actual / max) * 100} />
-              <p className="micro">Advertised {rm(r.advertised_median_myr)} (simulated) · industry median {rm(r.actual)} (DOSM {official.wage_year}) · {r.job_postings.toLocaleString()} postings (simulated)</p>
-            </li>
-          ))}
-        </ul>
-        <p className="micro">Each job is matched to its industry's median, which is a rough stand-in for the job itself.</p>
-      </Card>
-    </>
+    <Card title="Advertised pay against actual pay" wide>
+      <p className="warn">The advertised salaries and posting counts are simulated. Use this to see how the comparison would work, not as evidence.</p>
+      <Dumbbell
+        format={rm} names={[`Actual (DOSM ${official.wage_year})`, 'Advertised (simulated)']}
+        rows={rows.map((r) => ({ label: r.occupation, a: r.actual, b: r.advertised_median_myr, text: `${signed(r.pct)}% · ${r.pct > 15 ? 'Ads above actual' : r.pct < -10 ? 'Ads below actual' : 'Close'}` }))}
+      />
+      <p className="micro">Actual is the median of the job's industry, a rough stand-in for the job itself.</p>
+    </Card>
   );
 }
 
@@ -238,11 +228,11 @@ export default function Trends({ lfs }) {
   const [tab, setTab] = useState('Summary');
   const Active = TABS[tab];
   return (
-    <div className="wrap page stack">
+    <div className="screen trends">
       <div className="segment tabs" role="group" aria-label="Trends section">
-        {Object.keys(TABS).map((t) => <button type="button" key={t} aria-pressed={t === tab} onClick={() => { setTab(t); window.scrollTo(0, 0); }}>{t}</button>)}
+        {Object.keys(TABS).map((t) => <button type="button" key={t} aria-pressed={t === tab} onClick={() => { setTab(t); window.scrollTo(0, 0); document.querySelector('.cards')?.scrollTo(0, 0); }}>{t}</button>)}
       </div>
-      <div className="stack" key={tab}><Active lfs={lfs} /></div>
+      <div className={`cards ${tab === 'Archive' || tab === 'Wage gap' ? 'one' : ''}`} key={tab}><Active lfs={lfs} /></div>
     </div>
   );
 }

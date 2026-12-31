@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Tank, { Level } from '../components/Tank.jsx';
+import { Bars } from '../components/Charts.jsx';
 import { useCountUp } from '../hooks/useCountUp.js';
 import official from '../data/official.json';
 import formal from '../data/formal.json';
@@ -20,49 +20,43 @@ export default function MyPay() {
   const diff = salary ? Math.round((salary / national.median - 1) * 100) : 0;
   const shown = useCountUp(Math.abs(diff), 500);
   const low = salary > 0 && salary < MINIMUM;
-  const top = Math.max(salary, national.median * 2, ind?.median ?? 0, st?.median ?? 0) * 1.1;
-  const marks = [
-    { at: (national.median / top) * 100, label: 'Malaysia' },
-    ind && { at: (ind.median / top) * 100, label: 'Industry' },
-    st && { at: (st.median / top) * 100, label: 'State' },
+  const gap = (v) => (salary ? `${salary >= v ? 'You earn' : 'You are'} ${rm(Math.abs(salary - v))} ${salary >= v ? 'more' : 'short'}` : undefined);
+  const compare = [
+    { label: 'You', value: salary, text: rm(salary), strong: true, alert: low },
+    { label: 'Typical Malaysian', value: national.median, text: rm(national.median), note: gap(national.median) },
+    ind && { label: `Typical in ${ind.name}`, value: ind.median, text: rm(ind.median), note: gap(ind.median) },
+    st && { label: `Typical in ${st.state}`, value: st.median, text: rm(st.median), note: gap(st.median) },
+    { label: 'Minimum wage', value: MINIMUM, text: rm(MINIMUM) },
   ].filter(Boolean);
-  const items = official[list];
-  const max = items[0].median;
 
   return (
-    <div className="wrap page split">
+    <div className="screen halves">
       <section className="glass">
         <h1>How does your pay compare?</h1>
-        <label>Your monthly salary (RM)
-          <input inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="3000" />
-        </label>
-        <input type="range" min="1000" max="20000" step="100" value={Math.min(20000, Math.max(1000, salary))} onChange={(e) => setPay(e.target.value)} aria-label="Salary slider" />
-        <div className="fields">
-          <label>Your industry
+        <div className="fields three">
+          <label>Monthly salary (RM)
+            <input inputMode="numeric" value={pay} onChange={(e) => setPay(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="3000" />
+          </label>
+          <label>Industry
             <select value={industry} onChange={(e) => setIndustry(e.target.value)}>
               <option value="">Any</option>
               {official.industry.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}
             </select>
           </label>
-          <label>Your state
+          <label>State
             <select value={state} onChange={(e) => setState(e.target.value)}>
               <option value="">Any</option>
               {official.states.map((x) => <option key={x.state} value={x.state}>{x.state}</option>)}
             </select>
           </label>
         </div>
-
-        <div className="compare">
-          <div aria-live="polite">
-            <p className={`display${low ? ' warn' : ''}`}>{salary ? `${shown}%` : '?'}</p>
-            <h2>{!salary ? 'Type your salary' : diff === 0 ? 'Right at the middle' : `${diff > 0 ? 'Above' : 'Below'} the typical Malaysian`}</h2>
-            {low && <p className="warn">Below the {rm(MINIMUM)} minimum wage. Check your contract or contact the Labour Department.</p>}
-            {ind && salary > 0 && <p>{rm(Math.abs(salary - ind.median))} {salary >= ind.median ? 'above' : 'below'} the middle pay in {ind.name}.</p>}
-            {st && salary > 0 && <p>{rm(Math.abs(salary - st.median))} {salary >= st.median ? 'above' : 'below'} the middle pay in {st.state}.</p>}
-          </div>
-          <Tank level={(salary / top) * 100} label="Your salary against typical pay" marks={marks} alert={low} />
+        <input type="range" min="1000" max="20000" step="100" value={Math.min(20000, Math.max(1000, salary))} onChange={(e) => setPay(e.target.value)} aria-label="Salary slider" />
+        <div className="verdict" aria-live="polite">
+          <p className={`big${low ? ' warn' : ''}`}>{salary ? `${shown}%` : '?'}</p>
+          <h2>{!salary ? 'Type your salary' : diff === 0 ? 'Right at the middle' : `${diff > 0 ? 'above' : 'below'} the typical Malaysian`}</h2>
         </div>
-        <p className="micro">Dashed lines: Malaysia {rm(national.median)}{ind && `, your industry ${rm(ind.median)}`}{st && `, your state ${rm(st.median)}`}.</p>
+        {low && <p className="warn">Below the {rm(MINIMUM)} minimum wage. Check your contract or contact the Labour Department.</p>}
+        <Bars items={compare} />
         <p className="micro">"Typical" is the median: half earn more, half earn less. DOSM {official.wage_year}, Malaysian citizen employees. Nothing you type is sent anywhere.</p>
       </section>
 
@@ -72,15 +66,13 @@ export default function MyPay() {
           <button type="button" aria-pressed={list === 'industry'} onClick={() => setList('industry')}>By industry</button>
           <button type="button" aria-pressed={list === 'occupation'} onClick={() => setList('occupation')}>By job type</button>
         </div>
-        <ul className="list" key={list}>
-          {items.map((x) => (
-            <li key={x.code}>
-              <div className="line"><strong>{x.name}</strong><span>{rm(x.median)}</span></div>
-              <Level level={(x.median / max) * 100} />
-              <p className="micro">{x.growth >= 0 ? '+' : ''}{x.growth}% on the year before</p>
-            </li>
-          ))}
-        </ul>
+        <Bars
+          key={list}
+          items={official[list].map((x) => ({
+            key: x.code, label: x.name, value: x.median, text: rm(x.median), strong: x.code === industry,
+            note: `${x.growth >= 0 ? '+' : ''}${x.growth}% on the year before`,
+          }))}
+        />
         <p className="micro">Formal sector, {formal.period}: median {rm(formal.median)}; one in ten earns {rm(formal.p90)} or more. <a href={formal.source} target="_blank" rel="noreferrer">DOSM release</a></p>
       </section>
     </div>

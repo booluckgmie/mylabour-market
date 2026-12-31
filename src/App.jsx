@@ -51,7 +51,7 @@ export default function App() {
   };
 
   return (
-    <>
+    <div className="app">
       <header className="bar">
         <a className="brand" href="#today">MY Labour</a>
         <nav className="nav" data-tour="nav" aria-label="Main">
@@ -69,11 +69,11 @@ export default function App() {
         {view === 'pay' && <MyPay />}
         {view === 'states' && <States />}
         {view === 'trends' && (
-          <Suspense fallback={<div className="wrap page" />}><Trends lfs={lfs} /></Suspense>
+          <Suspense fallback={<div className="screen" />}><Trends lfs={lfs} /></Suspense>
         )}
         {view === 'how' && <How row={rows.find((r) => r.year === year)} weights={weights} setWeights={setWeights} />}
       </main>
       {step !== null && <Tutorial step={step} setStep={endTour} goTo={goTo} />}
-    </>
+    </div>
   );
 }
